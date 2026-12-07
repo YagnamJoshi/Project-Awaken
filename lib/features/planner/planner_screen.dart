@@ -7,6 +7,7 @@ import '../../core/database/awaken_database.dart';
 import '../../core/scheduling/date_utils.dart';
 import 'planner_repository.dart';
 import 'task_editor.dart';
+import '../../design_system/components/awaken_metrics.dart';
 
 class PlannerScreen extends ConsumerStatefulWidget {
   const PlannerScreen({super.key});
@@ -420,95 +421,88 @@ class TaskBoard extends StatelessWidget {
 
 class PlannerStatistics extends StatelessWidget {
   const PlannerStatistics({super.key, required this.tasks});
-
   final List<PlannerTask> tasks;
-
   @override
   Widget build(BuildContext context) {
-    final completed = tasks.where((task) => task.status == 'done').length;
-
-    final archived = tasks.where((task) => task.status == 'archived').length;
-
-    final active = tasks.length - completed - archived;
-
-    final total = completed + active;
-
-    final rate = total == 0 ? 0.0 : completed / total;
-
-    final actualMinutes = tasks.fold<int>(
-      0,
-      (sum, task) => sum + task.actualMinutes,
-    );
-
-    final estimatedMinutes = tasks.fold<int>(
-      0,
-      (sum, task) => sum + task.estimatedMinutes,
-    );
-
+    final done = tasks.where((t) => t.status == 'done').length;
+    final archived = tasks.where((t) => t.status == 'archived').length;
+    final active = tasks.length - done - archived;
+    final total = active + done;
+    final rate = total == 0 ? 0.0 : done / total;
+    final estimated = tasks.fold<int>(0, (s, t) => s + t.estimatedMinutes);
+    final actual = tasks.fold<int>(0, (s, t) => s + t.actualMinutes);
     final categories = <String, int>{};
-
-    for (final task in tasks) {
-      categories.update(task.category, (value) => value + 1, ifAbsent: () => 1);
+    for (final t in tasks) {
+      final key = t.category.trim().isEmpty ? 'Uncategorized' : t.category;
+      categories.update(key, (v) => v + 1, ifAbsent: () => 1);
     }
-
+    final sorted = categories.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final theme = Theme.of(context);
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       children: [
-        Text('Task overview', style: Theme.of(context).textTheme.headlineSmall),
+        Text('Your productivity', style: theme.textTheme.headlineSmall),
+        const SizedBox(height: 4),
+        Text(
+          'All recorded tasks · archived excluded from completion rate',
+          style: theme.textTheme.bodySmall,
+        ),
+        const SizedBox(height: 12),
+        AwakenRing(
+          value: rate,
+          label: total == 0 ? '—' : '${(rate * 100).round()}%',
+          detail: '$done completed / $total eligible tasks',
+        ),
+        AwakenMetricGrid(
+          children: [
+            AwakenMetric(
+              label: 'Completed',
+              value: '$done',
+              icon: Icons.check_circle_outline,
+              color: Colors.teal,
+            ),
+            AwakenMetric(
+              label: 'Active',
+              value: '$active',
+              icon: Icons.pending_actions,
+              color: theme.colorScheme.primary,
+            ),
+            AwakenMetric(
+              label: 'Estimated minutes',
+              value: '$estimated',
+              icon: Icons.schedule,
+              color: Colors.deepOrange,
+            ),
+            AwakenMetric(
+              label: 'Recorded minutes',
+              value: '$actual',
+              icon: Icons.timelapse,
+              color: Colors.indigo,
+            ),
+          ],
+        ),
         const SizedBox(height: 16),
+        Text('Task distribution', style: theme.textTheme.titleLarge),
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                Text(
-                  '${(rate * 100).round()}%',
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-                const Text('Current completion rate'),
-                const SizedBox(height: 14),
-                LinearProgressIndicator(value: rate),
-                const SizedBox(height: 12),
-                Text('$completed completed · $active active'),
+                if (sorted.isEmpty)
+                  const Text('Add tasks to see your distribution.'),
+                for (final e in sorted)
+                  AwakenProgress(
+                    label: e.key,
+                    value: e.value / tasks.length,
+                    detail: '${e.value}',
+                  ),
+                const Divider(),
+                Text('$archived archived tasks'),
               ],
             ),
           ),
         ),
-        Card(
-          child: Column(
-            children: [
-              ListTile(
-                title: const Text('Estimated time'),
-                trailing: Text('$estimatedMinutes min'),
-              ),
-              ListTile(
-                title: const Text('Actual recorded time'),
-                trailing: Text('$actualMinutes min'),
-              ),
-              ListTile(
-                title: const Text('Archived'),
-                trailing: Text('$archived'),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          'Tasks by category',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        for (final entry in categories.entries)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('${entry.key} · ${entry.value}'),
-                const SizedBox(height: 6),
-                LinearProgressIndicator(value: entry.value / tasks.length),
-              ],
-            ),
-          ),
       ],
     );
   }

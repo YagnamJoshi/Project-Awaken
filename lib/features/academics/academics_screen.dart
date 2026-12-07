@@ -4,6 +4,7 @@ import '../../core/academics/academic_fields.dart';
 import '../../core/academics/academic_calculations.dart';
 import '../../core/scheduling/date_utils.dart';
 import 'academic_repository.dart';
+import '../../design_system/components/awaken_metrics.dart';
 
 const academicLabels = {
   'profile': 'Profiles',
@@ -136,13 +137,32 @@ class AcademicOverview extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        AwakenMetricGrid(
           children: [
-            Chip(label: Text('${subjects.length} subjects')),
-            Chip(label: Text('$pending pending assignments')),
-            Chip(label: Text('$minutes lifetime study min')),
+            AwakenMetric(
+              label: 'Subjects',
+              value: '${subjects.length}',
+              icon: Icons.school_outlined,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            AwakenMetric(
+              label: 'Pending assignments',
+              value: '$pending',
+              icon: Icons.assignment_outlined,
+              color: Colors.deepOrange,
+            ),
+            AwakenMetric(
+              label: 'Lifetime study minutes',
+              value: '$minutes',
+              icon: Icons.schedule,
+              color: Colors.teal,
+            ),
+            AwakenMetric(
+              label: 'Upcoming exams',
+              value: '${upcoming.length}',
+              icon: Icons.event_outlined,
+              color: Colors.indigo,
+            ),
           ],
         ),
         if (subjects.isEmpty)

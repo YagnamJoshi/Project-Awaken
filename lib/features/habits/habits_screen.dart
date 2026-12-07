@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../design_system/awaken_theme.dart';
+import '../../design_system/components/precision_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/database/awaken_database.dart';
@@ -346,16 +349,139 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
                               }),
                       ),
                     ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: PrecisionTokens.of(context).inset,
+                      ),
+                      child: Row(
+                        children: [
+                          for (var offset = 0; offset < 7; offset++)
+                            Expanded(
+                              child: Builder(
+                                builder: (context) {
+                                  final date = ScheduleDates.addDays(
+                                    ScheduleDates.weekStart(day),
+                                    offset,
+                                  );
+                                  final key = ScheduleDates.encode(date);
+                                  final scheduled = active
+                                      .where(
+                                        (h) => HabitStatistics.scheduledDays(
+                                          h,
+                                          date,
+                                        ).contains(key),
+                                      )
+                                      .toList();
+                                  final done = scheduled
+                                      .where(
+                                        (h) => entries.any(
+                                          (l) =>
+                                              l.habitId == h.id &&
+                                              l.date == key &&
+                                              l.status == 'completed',
+                                        ),
+                                      )
+                                      .length;
+                                  final c = Theme.of(context).colorScheme;
+                                  return InkWell(
+                                    borderRadius: BorderRadius.circular(12),
+                                    onTap: date.isAfter(DateTime.now())
+                                        ? null
+                                        : () => setState(() => day = date),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 8,
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Text(
+                                            [
+                                              'M',
+                                              'T',
+                                              'W',
+                                              'T',
+                                              'F',
+                                              'S',
+                                              'S',
+                                            ][offset],
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.labelSmall,
+                                          ),
+                                          const SizedBox(height: 4),
+                                          SizedBox(
+                                            width: 32,
+                                            height: 32,
+                                            child: PrecisionRing(
+                                              value: scheduled.isEmpty
+                                                  ? 0
+                                                  : done / scheduled.length,
+                                              child: Text(
+                                                '${date.day}',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelLarge
+                                                    ?.copyWith(
+                                                      color: selected == key
+                                                          ? c.primary
+                                                          : c.onSurface,
+                                                      fontWeight:
+                                                          selected == key
+                                                          ? FontWeight.bold
+                                                          : FontWeight.normal,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                     Expanded(
                       child: ListView(
                         padding: const EdgeInsets.all(12),
                         children: [
-                          for (final habit in active)
-                            if (HabitStatistics.scheduledDays(
-                              habit,
-                              day,
-                            ).contains(selected))
-                              habitCard(habit, entries),
+                          for (final group in [
+                            'morning',
+                            'afternoon',
+                            'evening',
+                            'anytime',
+                          ])
+                            if (active.any(
+                              (h) =>
+                                  h.routine == group &&
+                                  HabitStatistics.scheduledDays(
+                                    h,
+                                    day,
+                                  ).contains(selected),
+                            )) ...[
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                  horizontal: 8,
+                                ),
+                                child: Text(
+                                  group.toUpperCase(),
+                                  style: Theme.of(context).textTheme.labelMedium
+                                      ?.copyWith(letterSpacing: 1),
+                                ),
+                              ),
+                              for (final habit in active.where(
+                                (h) =>
+                                    h.routine == group &&
+                                    HabitStatistics.scheduledDays(
+                                      h,
+                                      day,
+                                    ).contains(selected),
+                              ))
+                                habitCard(habit, entries),
+                            ],
                           if (active.isEmpty)
                             const Center(
                               child: Text('Create your first habit'),
@@ -447,66 +573,86 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     final amount = current?.amount ?? 0;
     final increment = habit.trackingType == 'boolean' ? habit.target : 1.0;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(
-                backgroundColor: Color(habit.color),
-                child: const Icon(Icons.repeat, color: Colors.white),
+    final t = PrecisionTokens.of(context);
+    final c = Theme.of(context).colorScheme;
+    final progress = ProductivityCalculations.progress(amount, habit.target);
+    return Column(
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.symmetric(horizontal: t.gap),
+          leading: Semantics(
+            button: true,
+            label: 'Complete ${habit.title}',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(99),
+              onTap: () async {
+                await HapticFeedback.lightImpact();
+                await logHabit(habit, logs, habit.target);
+              },
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: PrecisionRing(
+                  value: progress,
+                  child: AnimatedSwitcher(
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : t.motion,
+                    child: Icon(
+                      progress >= 1
+                          ? Icons.check_rounded
+                          : Icons.circle_outlined,
+                      key: ValueKey(progress >= 1),
+                      color: progress >= 1 ? c.primary : Color(habit.color),
+                    ),
+                  ),
+                ),
               ),
-              title: Text(habit.title),
-              subtitle: Text(
-                '${amount.toStringAsFixed(1)} / '
-                '${habit.target} ${habit.unit}'
-                ' · ${current?.status ?? "Unlogged"}',
-              ),
-              trailing: PopupMenuButton<String>(
-                onSelected: (status) =>
-                    logHabit(habit, logs, amount, status: status),
+            ),
+          ),
+          title: Text(
+            habit.title,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          subtitle: Text(
+            '${amount.toStringAsFixed(1)} / ${habit.target} ${habit.unit} · ${current?.status ?? "Unlogged"}',
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (habit.trackingType != 'boolean')
+                IconButton(
+                  tooltip: 'Add one',
+                  icon: const Icon(Icons.add_circle_outline),
+                  onPressed: () => logHabit(habit, logs, amount + increment),
+                ),
+              PopupMenuButton<String>(
+                onSelected: (action) {
+                  if (action == 'minus') {
+                    logHabit(
+                      habit,
+                      logs,
+                      (amount - increment).clamp(0, double.infinity).toDouble(),
+                    );
+                  } else if (action == 'complete') {
+                    logHabit(habit, logs, habit.target);
+                  } else {
+                    logHabit(habit, logs, amount, status: action);
+                  }
+                },
                 itemBuilder: (_) => const [
+                  PopupMenuItem(value: 'complete', child: Text('Complete')),
+                  PopupMenuItem(value: 'minus', child: Text('Subtract one')),
                   PopupMenuItem(value: 'excused', child: Text('Excused')),
                   PopupMenuItem(value: 'skipped', child: Text('Skipped')),
                   PopupMenuItem(value: 'missed', child: Text('Missed')),
                 ],
               ),
-            ),
-            LinearProgressIndicator(
-              value: ProductivityCalculations.progress(amount, habit.target),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.remove),
-                  onPressed: amount <= 0
-                      ? null
-                      : () => logHabit(
-                          habit,
-                          logs,
-                          (amount - increment)
-                              .clamp(0, double.infinity)
-                              .toDouble(),
-                        ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.add),
-                  onPressed: () => logHabit(habit, logs, amount + increment),
-                ),
-                const Spacer(),
-                FilledButton.tonal(
-                  onPressed: () => logHabit(habit, logs, habit.target),
-                  child: const Text('Complete'),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+        const Divider(height: 1),
+      ],
     );
   }
 
@@ -548,7 +694,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
               spacing: 4,
               runSpacing: 4,
               children: [
-                for (var index = 34; index >= 0; index--)
+                for (var index = 364; index >= 0; index--)
                   Builder(
                     builder: (context) {
                       final date = ScheduleDates.encode(
@@ -560,8 +706,8 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
                       return Tooltip(
                         message: '$date: ${status ?? "Unlogged"}',
                         child: Container(
-                          width: 20,
-                          height: 20,
+                          width: 10,
+                          height: 10,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(4),
                             color: switch (status) {
