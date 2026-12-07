@@ -74,6 +74,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFF34D399),
       group: SpaceGroup.productivity,
       stage: 5,
+      available: true,
     ),
     SpaceDefinition(
       id: 'goals',
@@ -83,6 +84,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFFFBBF24),
       group: SpaceGroup.productivity,
       stage: 5,
+      available: true,
     ),
     SpaceDefinition(
       id: 'focus',
@@ -92,6 +94,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFF2DD4BF),
       group: SpaceGroup.productivity,
       stage: 5,
+      available: true,
     ),
     SpaceDefinition(
       id: 'academics',

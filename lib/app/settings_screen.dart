@@ -259,7 +259,7 @@ class ModuleSettings extends ConsumerWidget {
                     subtitle: Text(
                       space.available
                           ? 'Available'
-                          : 'Planned · Stage ${space.stage}',
+                          : 'Planned Â· Stage ${space.stage}',
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -390,7 +390,7 @@ class GeneralSettings extends ConsumerWidget {
           children: [
             ListTile(
               leading: Icon(Icons.info_outline),
-              title: Text('Version 0.4.0'),
+              title: Text('Version 0.5.0'),
               subtitle: Text('Open-source Life OS'),
             ),
             ListTile(

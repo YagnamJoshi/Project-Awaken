@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'tables/core_tables.dart';
 import 'tables/scheduling_tables.dart';
+import 'tables/productivity_tables.dart';
 
 part 'awaken_database.g.dart';
 
@@ -21,6 +22,13 @@ part 'awaken_database.g.dart';
     PlannerTasks,
     PersonalCalendars,
     CalendarEvents,
+    HabitDefinitions,
+    HabitLogs,
+    GoalDefinitions,
+    GoalMilestones,
+    GoalProgressEntries,
+    FocusSessions,
+    FocusTargets,
   ],
 )
 class AwakenDatabase extends _$AwakenDatabase {
@@ -29,7 +37,7 @@ class AwakenDatabase extends _$AwakenDatabase {
   AwakenDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -38,14 +46,26 @@ class AwakenDatabase extends _$AwakenDatabase {
       await _createIndexes();
     },
     onUpgrade: (m, from, to) async {
-      if (from != 1 || to != 2) {
-        throw StateError('Unsupported database migration: $from to $to');
+      if (from < 1 || from > to || to > 3) {
+        throw StateError('Unsupported migration: $from to $to');
       }
 
       await transaction(() async {
-        await m.createTable(plannerTasks);
-        await m.createTable(personalCalendars);
-        await m.createTable(calendarEvents);
+        if (from < 2) {
+          await m.createTable(plannerTasks);
+          await m.createTable(personalCalendars);
+          await m.createTable(calendarEvents);
+        }
+
+        if (from < 3) {
+          await m.createTable(habitDefinitions);
+          await m.createTable(habitLogs);
+          await m.createTable(goalDefinitions);
+          await m.createTable(goalMilestones);
+          await m.createTable(goalProgressEntries);
+          await m.createTable(focusSessions);
+          await m.createTable(focusTargets);
+        }
 
         await _createIndexes();
       });

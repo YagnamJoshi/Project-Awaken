@@ -7,6 +7,9 @@ import '../../core/shell_preferences.dart';
 import '../../design_system/components/space_card.dart';
 import '../../features/planner/planner_screen.dart';
 import '../../features/calendar/calendar_screen.dart';
+import '../../features/habits/habits_screen.dart';
+import '../../features/goals/goals_screen.dart';
+import '../../features/focus/focus_screen.dart';
 
 class SpacesScreen extends ConsumerStatefulWidget {
   const SpacesScreen({super.key});
@@ -157,6 +160,18 @@ class SpaceDetailScreen extends ConsumerWidget {
           child: Text('Enable ${space.name}'),
         ),
       );
+    }
+
+    if (spaceId == 'habits') {
+      return const HabitsScreen();
+    }
+
+    if (spaceId == 'goals') {
+      return const GoalsScreen();
+    }
+
+    if (spaceId == 'focus') {
+      return const FocusScreen();
     }
 
     if (spaceId == 'planner') {

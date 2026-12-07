@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/shell_preferences.dart';
+import '../../core/productivity/productivity_summary.dart';
 import '../../design_system/components/space_card.dart';
 import 'spaces_screen.dart';
 
@@ -73,103 +74,126 @@ class DashboardView extends ConsumerWidget {
     final controller = ref.read(shellPreferencesProvider.notifier);
 
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     final name = preferences.name.isEmpty ? '' : ', ${preferences.name}';
 
     final favourites = preferences.favouriteSpaces;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  MaterialLocalizations.of(
-                    context,
-                  ).formatFullDate(DateTime.now()),
-                  style: TextStyle(color: theme.colorScheme.onPrimaryContainer),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '${greeting()}$name.',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Make room for what matters.',
-                  style: TextStyle(color: theme.colorScheme.onPrimaryContainer),
-                ),
-                if (preferences.showOverview) ...[
-                  const SizedBox(height: 12),
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          sliver: SliverToBoxAdapter(
+            child: Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: scheme.primaryContainer,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    '${preferences.enabledSpaces.length} enabled Spaces'
-                    ' · ${favourites.length} favourites',
-                    style: TextStyle(
-                      color: theme.colorScheme.onPrimaryContainer,
+                    MaterialLocalizations.of(
+                      context,
+                    ).formatFullDate(DateTime.now()),
+                    style: TextStyle(color: scheme.onPrimaryContainer),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${greeting()}$name.',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      color: scheme.onPrimaryContainer,
                     ),
                   ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Make room for what matters.',
+                    style: TextStyle(color: scheme.onPrimaryContainer),
+                  ),
+                  if (preferences.showOverview) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      '${preferences.enabledSpaces.length} enabled Spaces'
+                      ' · ${favourites.length} favourites',
+                      style: TextStyle(color: scheme.onPrimaryContainer),
+                    ),
+                  ],
                 ],
+              ),
+            ),
+          ),
+        ),
+
+        const SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverToBoxAdapter(child: ProductivitySummary()),
+        ),
+
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Your favourites',
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Browse Spaces',
+                  onPressed: () => context.go('/spaces'),
+                  icon: const Icon(Icons.arrow_forward_rounded),
+                ),
               ],
             ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Your favourites',
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
-              IconButton(
-                tooltip: 'Browse Spaces',
-                onPressed: () => context.go('/spaces'),
-                icon: const Icon(Icons.arrow_forward_rounded),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: favourites.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.star_outline, size: 48),
-                      const SizedBox(height: 12),
-                      const Text('No favourite Spaces yet'),
-                      TextButton(
-                        onPressed: () => context.go('/spaces'),
-                        child: const Text('Explore Spaces'),
-                      ),
-                    ],
+
+        if (favourites.isEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                children: [
+                  const Icon(Icons.star_outline, size: 40),
+                  const SizedBox(height: 8),
+                  const Text('No favourite Spaces yet'),
+                  TextButton(
+                    onPressed: () => context.go('/spaces'),
+                    child: const Text('Explore Spaces'),
                   ),
-                )
-              : ResponsiveSpaceGrid(
-                  children: favourites.map((space) {
-                    return SpaceCard(
-                      space: space,
-                      favourite: true,
-                      onOpen: () => context.go('/spaces/${space.id}'),
-                      onFavourite: () => controller.toggleFavourite(space.id),
-                    );
-                  }).toList(),
-                ),
-        ),
+                ],
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: scale > 1.15 ? 310 : 245,
+                mainAxisExtent: 166 + (scale - 1) * 80,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+              ),
+              delegate: SliverChildBuilderDelegate((context, index) {
+                final space = favourites[index];
+
+                return SpaceCard(
+                  space: space,
+                  favourite: true,
+                  onOpen: () => context.go('/spaces/${space.id}'),
+                  onFavourite: () => controller.toggleFavourite(space.id),
+                );
+              }, childCount: favourites.length),
+            ),
+          ),
       ],
     );
   }
@@ -220,6 +244,8 @@ class DailyView extends ConsumerWidget {
         const SizedBox(height: 6),
         Text(MaterialLocalizations.of(context).formatFullDate(today)),
         const SizedBox(height: 16),
+        const ProductivitySummary(),
+        const SizedBox(height: 12),
         if (!plannerEnabled && !calendarEnabled)
           const Card(
             child: Padding(
@@ -232,7 +258,7 @@ class DailyView extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Tasks · ${tasks.length}',
+                  'Tasks Ã‚Â· ${tasks.length}',
                   style: theme.textTheme.titleLarge,
                 ),
               ),
@@ -280,7 +306,7 @@ class DailyView extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Agenda · ${events.length}',
+                  'Agenda Ã‚Â· ${events.length}',
                   style: theme.textTheme.titleLarge,
                 ),
               ),

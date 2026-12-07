@@ -6,6 +6,8 @@ import '../../core/shell_preferences.dart';
 import '../../features/calendar/calendar_repository.dart';
 import '../../features/calendar/event_editor.dart';
 import '../../features/planner/task_editor.dart';
+import '../../features/habits/habits_screen.dart';
+import '../../features/goals/goals_screen.dart';
 
 class QuickEntryScreen extends ConsumerStatefulWidget {
   const QuickEntryScreen({super.key, required this.type});
@@ -30,7 +32,13 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
     final preferences = ref.read(shellPreferencesProvider).asData?.value;
 
     try {
-      if (widget.type == 'task' && preferences?.isEnabled('planner') == true) {
+      if (widget.type == 'habit' && preferences?.isEnabled('habits') == true) {
+        await openHabitEditor(context);
+      } else if (widget.type == 'goal' &&
+          preferences?.isEnabled('goals') == true) {
+        await openGoalEditor(context);
+      } else if (widget.type == 'task' &&
+          preferences?.isEnabled('planner') == true) {
         await openTaskEditor(context);
       } else if (widget.type == 'event' &&
           preferences?.isEnabled('calendar') == true) {

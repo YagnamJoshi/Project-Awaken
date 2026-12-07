@@ -1,3 +1,4 @@
+import 'package:project_awaken/core/productivity/productivity_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,6 +45,14 @@ Widget testApplication({bool firstLaunch = false}) {
       shellPreferencesProvider.overrideWith(
         firstLaunch ? FirstLaunchShell.new : FakeShell.new,
       ),
+
+      habitsProvider.overrideWith((ref) => Stream.value([])),
+      habitLogsProvider.overrideWith((ref) => Stream.value([])),
+      goalsProvider.overrideWith((ref) => Stream.value([])),
+      focusSessionsProvider.overrideWith((ref) => Stream.value([])),
+      goalMilestonesProvider.overrideWith((ref) => Stream.value([])),
+      goalProgressProvider.overrideWith((ref) => Stream.value([])),
+      focusTargetsProvider.overrideWith((ref) => Stream.value([])),
 
       // Isolate shell tests from SQLite and native storage.
       personalCalendarsProvider.overrideWith(
