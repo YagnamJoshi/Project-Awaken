@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
-
+import '../scheduling/schedule_projection.dart';
 import '../database/awaken_database.dart';
 import 'change_event.dart';
 
@@ -151,6 +151,24 @@ class ChangeJournal {
             eventId: event.eventId,
           ),
         );
+
+    final latestHeads = await heads(
+      moduleId: event.moduleId,
+      entityType: event.entityType,
+      recordId: event.recordId,
+    );
+
+    // Only project an unambiguous revision.
+    // Conflicting versions remain in the journal.
+    if (latestHeads.length == 1) {
+      final latest = await findEvent(latestHeads.single);
+
+      if (latest == null) {
+        throw StateError('Missing current revision');
+      }
+
+      await ScheduleProjection.apply(database, latest);
+    }
 
     return true;
   }

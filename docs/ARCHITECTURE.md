@@ -38,3 +38,49 @@ Quick Add actions are exposed only when implemented.
 SQLite persistence, record synchronization and encrypted
 backup functionality are scheduled for Stage 3.
 
+
+## Planner and Calendar — Stage 4
+
+Database schema version: 2
+
+New specialized tables:
+- PlannerTasks
+- PersonalCalendars
+- CalendarEvents
+
+Planner functionality:
+- Persistent task creation, editing and deletion
+- Priorities, categories, notes and tags
+- Due and scheduled dates
+- Checklists
+- Estimated and actual durations
+- Basic recurring tasks
+- Today, Inbox, Upcoming and All views
+- Status board
+- Completed and archived history
+- Basic analytics
+
+Calendar functionality:
+- Multiple personal calendars
+- Calendar colours
+- Timed and all-day events
+- Basic recurrence
+- Day, week and month views
+- Optional Planner task overlay
+
+Shared infrastructure:
+- Transactional journal projections
+- Quick Add actions
+- Reactive Daily homepage
+- Journal-based record recovery
+
+Outstanding:
+- Native notifications and reminders
+- Advanced recurrence and occurrence exceptions
+- ICS import/export
+- Optional Google Calendar integration
+- Live device synchronization
+- Complete attachment backup
+- Migration fixture testing
+- Advanced dashboard customization
+

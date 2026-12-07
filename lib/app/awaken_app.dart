@@ -12,6 +12,8 @@ import 'navigation/awaken_shell.dart';
 import 'onboarding/onboarding_screen.dart';
 import 'settings_screen.dart';
 
+import 'navigation/quick_entry_screen.dart';
+
 final routerProvider = Provider<GoRouter>((ref) {
   Page<void> buildPage(
     BuildContext context,
@@ -72,6 +74,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/settings',
             pageBuilder: (context, state) =>
                 buildPage(context, state, const SettingsScreen()),
+          ),
+
+          GoRoute(
+            path: '/quick/:type',
+            pageBuilder: (context, state) => buildPage(
+              context,
+              state,
+              QuickEntryScreen(type: state.pathParameters['type']!),
+            ),
           ),
         ],
       ),

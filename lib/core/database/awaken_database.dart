@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'tables/core_tables.dart';
+import 'tables/scheduling_tables.dart';
 
 part 'awaken_database.g.dart';
 
@@ -17,6 +18,9 @@ part 'awaken_database.g.dart';
     TrustedDevices,
     AttachmentEntries,
     SyncRuns,
+    PlannerTasks,
+    PersonalCalendars,
+    CalendarEvents,
   ],
 )
 class AwakenDatabase extends _$AwakenDatabase {
@@ -25,33 +29,61 @@ class AwakenDatabase extends _$AwakenDatabase {
   AwakenDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
-
-      await customStatement(
-        'CREATE INDEX IF NOT EXISTS '
-        'idx_changes_record ON change_entries '
-        '(module_id, entity_type, record_id)',
-      );
-
-      await customStatement(
-        'CREATE INDEX IF NOT EXISTS '
-        'idx_changes_device ON change_entries '
-        '(device_id, sequence)',
-      );
+      await _createIndexes();
     },
     onUpgrade: (m, from, to) async {
-      throw StateError('No migration implemented from $from to $to');
+      if (from != 1 || to != 2) {
+        throw StateError('Unsupported database migration: $from to $to');
+      }
+
+      await transaction(() async {
+        await m.createTable(plannerTasks);
+        await m.createTable(personalCalendars);
+        await m.createTable(calendarEvents);
+
+        await _createIndexes();
+      });
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
       await customStatement('PRAGMA busy_timeout = 5000');
     },
   );
+
+  Future<void> _createIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS '
+      'idx_changes_record ON change_entries '
+      '(module_id, entity_type, record_id)',
+    );
+
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS '
+      'idx_changes_device ON change_entries '
+      '(device_id, sequence)',
+    );
+
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS '
+      'idx_tasks_due ON planner_tasks (due_date)',
+    );
+
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS '
+      'idx_tasks_status ON planner_tasks (status, deleted)',
+    );
+
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS '
+      'idx_events_start ON calendar_events (start_utc)',
+    );
+  }
 
   Future<String?> readSetting(String key) async {
     final row = await (select(

@@ -6,6 +6,12 @@ import '../../core/shell_preferences.dart';
 import '../../design_system/components/space_card.dart';
 import 'spaces_screen.dart';
 
+import '../../core/database/awaken_database.dart';
+import '../../core/scheduling/date_utils.dart';
+import '../../features/planner/planner_repository.dart';
+import '../../features/planner/task_editor.dart';
+import '../../features/calendar/calendar_repository.dart';
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -169,52 +175,154 @@ class DashboardView extends ConsumerWidget {
   }
 }
 
-class DailyView extends StatelessWidget {
+class DailyView extends ConsumerWidget {
   const DailyView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+
+    final preferences = ref.watch(shellPreferencesProvider).requireValue;
+
+    final today = ScheduleDates.dayOnly(DateTime.now());
+
+    final date = ScheduleDates.encode(today);
+
+    final plannerEnabled = preferences.isEnabled('planner');
+
+    final calendarEnabled = preferences.isEnabled('calendar');
+
+    final taskState = plannerEnabled ? ref.watch(plannerTasksProvider) : null;
+
+    final eventState = calendarEnabled
+        ? ref.watch(calendarEventsProvider)
+        : null;
+
+    final tasks = (taskState?.asData?.value ?? const <PlannerTask>[]).where((
+      task,
+    ) {
+      return task.status != 'done' &&
+          task.status != 'archived' &&
+          (task.scheduledDate == date ||
+              (task.dueDate != null && task.dueDate!.compareTo(date) <= 0));
+    }).toList();
+
+    final events = CalendarOccurrences.inRange(
+      eventState?.asData?.value ?? const <CalendarEvent>[],
+      today,
+      ScheduleDates.addDays(today, 1),
+    );
 
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         Text('Today', style: theme.textTheme.headlineMedium),
         const SizedBox(height: 6),
-        Text(MaterialLocalizations.of(context).formatFullDate(DateTime.now())),
-        const SizedBox(height: 20),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Icon(
-                  Icons.today_rounded,
-                  color: theme.colorScheme.primary,
-                  size: 48,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Your daily workspace',
-                  style: theme.textTheme.titleLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Your agenda, tasks and habits will appear here '
-                  'when their modules become available.',
-                  textAlign: TextAlign.center,
-                ),
-              ],
+        Text(MaterialLocalizations.of(context).formatFullDate(today)),
+        const SizedBox(height: 16),
+        if (!plannerEnabled && !calendarEnabled)
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: Text('Enable Planner or Calendar to see your agenda.'),
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        FilledButton.tonalIcon(
-          onPressed: () => context.go('/spaces'),
-          icon: const Icon(Icons.grid_view_rounded),
-          label: const Text('Browse your Spaces'),
-        ),
+        if (plannerEnabled) ...[
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Tasks · ${tasks.length}',
+                  style: theme.textTheme.titleLarge,
+                ),
+              ),
+              IconButton(
+                tooltip: 'New task',
+                icon: const Icon(Icons.add),
+                onPressed: () => openTaskEditor(context),
+              ),
+              IconButton(
+                tooltip: 'Open Planner',
+                icon: const Icon(Icons.arrow_forward),
+                onPressed: () => context.go('/spaces/planner'),
+              ),
+            ],
+          ),
+          if (taskState?.isLoading == true)
+            const LinearProgressIndicator()
+          else if (taskState?.hasError == true)
+            TextButton(
+              onPressed: () {
+                ref.invalidate(plannerTasksProvider);
+              },
+              child: const Text('Retry tasks'),
+            )
+          else if (tasks.isEmpty)
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(20),
+                child: Text('No pending tasks for today'),
+              ),
+            ),
+          for (final task in tasks)
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.radio_button_unchecked),
+                title: Text(task.title),
+                subtitle: Text(task.category),
+                onTap: () => openTaskEditor(context, task: task),
+              ),
+            ),
+        ],
+        const SizedBox(height: 20),
+        if (calendarEnabled) ...[
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Agenda · ${events.length}',
+                  style: theme.textTheme.titleLarge,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Open Calendar',
+                icon: const Icon(Icons.arrow_forward),
+                onPressed: () => context.go('/spaces/calendar'),
+              ),
+            ],
+          ),
+          if (eventState?.isLoading == true)
+            const LinearProgressIndicator()
+          else if (eventState?.hasError == true)
+            TextButton(
+              onPressed: () {
+                ref.invalidate(calendarEventsProvider);
+              },
+              child: const Text('Retry events'),
+            )
+          else if (events.isEmpty)
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(20),
+                child: Text('No events today'),
+              ),
+            ),
+          for (final occurrence in events)
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.calendar_month),
+                title: Text(occurrence.event.title),
+                subtitle: Text(
+                  occurrence.event.allDay
+                      ? 'All day'
+                      : TimeOfDay.fromDateTime(
+                          occurrence.start,
+                        ).format(context),
+                ),
+                onTap: () => context.go('/spaces/calendar'),
+              ),
+            ),
+        ],
       ],
     );
   }

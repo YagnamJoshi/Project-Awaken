@@ -51,7 +51,8 @@ class BackupService {
 
     if (content['format'] != 'awaken-journal-backup' ||
         content['version'] != backupVersion ||
-        content['schemaVersion'] != journal.database.schemaVersion) {
+        (content['schemaVersion'] != 1 &&
+            content['schemaVersion'] != journal.database.schemaVersion)) {
       throw const FormatException('Incompatible backup or database schema');
     }
 

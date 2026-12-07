@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/calendar/calendar_repository.dart';
 import '../shell_preferences.dart';
 
 class QuickAction {
@@ -20,19 +21,41 @@ class QuickAction {
   final String route;
 }
 
-/// Feature modules will contribute implemented actions here.
-final registeredQuickActionsProvider = Provider<List<QuickAction>>(
-  (ref) => const [],
-);
+final registeredQuickActionsProvider = Provider<List<QuickAction>>((ref) {
+  final preferences = ref.watch(shellPreferencesProvider).asData?.value;
+
+  final calendars = preferences?.isEnabled('calendar') == true
+      ? ref.watch(personalCalendarsProvider).asData?.value ?? []
+      : [];
+
+  return [
+    const QuickAction(
+      id: 'new_task',
+      moduleId: 'planner',
+      label: 'New task',
+      icon: Icons.task_alt_rounded,
+      route: '/quick/task',
+    ),
+    if (calendars.isNotEmpty)
+      const QuickAction(
+        id: 'new_event',
+        moduleId: 'calendar',
+        label: 'New calendar event',
+        icon: Icons.event_available,
+        route: '/quick/event',
+      ),
+  ];
+});
 
 final availableQuickActionsProvider = Provider<List<QuickAction>>((ref) {
   final preferences = ref.watch(shellPreferencesProvider).asData?.value;
 
   if (preferences == null) return const [];
 
-  return ref.watch(registeredQuickActionsProvider).where((action) {
-    return preferences.isEnabled(action.moduleId);
-  }).toList();
+  return ref
+      .watch(registeredQuickActionsProvider)
+      .where((action) => preferences.isEnabled(action.moduleId))
+      .toList();
 });
 
 Future<void> openQuickAdd(
@@ -68,6 +91,6 @@ Future<void> openQuickAdd(
   );
 
   if (route != null && context.mounted) {
-    context.go(route);
+    context.push(route);
   }
 }

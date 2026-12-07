@@ -37,7 +37,7 @@ void main() {
   test('Database initializes with valid schema', () async {
     final diagnostics = await databaseA.diagnostics();
 
-    expect(diagnostics['schemaVersion'], 1);
+    expect(diagnostics['schemaVersion'], 2);
     expect(diagnostics['integrity'], 'ok');
     expect(diagnostics['journalEntries'], 0);
     expect(diagnostics['conflicts'], 0);

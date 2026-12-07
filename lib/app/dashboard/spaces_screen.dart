@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/modules/module_registry.dart';
 import '../../core/shell_preferences.dart';
 import '../../design_system/components/space_card.dart';
+import '../../features/planner/planner_screen.dart';
+import '../../features/calendar/calendar_screen.dart';
 
 class SpacesScreen extends ConsumerStatefulWidget {
   const SpacesScreen({super.key});
@@ -148,7 +150,22 @@ class SpaceDetailScreen extends ConsumerWidget {
     final preferences = ref.watch(shellPreferencesProvider).requireValue;
 
     final controller = ref.read(shellPreferencesProvider.notifier);
+    if (!preferences.isEnabled(spaceId)) {
+      return Center(
+        child: FilledButton(
+          onPressed: () => controller.toggleModule(spaceId),
+          child: Text('Enable ${space.name}'),
+        ),
+      );
+    }
 
+    if (spaceId == 'planner') {
+      return const PlannerScreen();
+    }
+
+    if (spaceId == 'calendar') {
+      return const CalendarScreen();
+    }
     final theme = Theme.of(context);
 
     return ListView(
