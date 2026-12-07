@@ -10,6 +10,7 @@ import '../../features/calendar/calendar_screen.dart';
 import '../../features/habits/habits_screen.dart';
 import '../../features/goals/goals_screen.dart';
 import '../../features/focus/focus_screen.dart';
+import '../../features/academics/academics_screen.dart';
 
 class SpacesScreen extends ConsumerStatefulWidget {
   const SpacesScreen({super.key});
@@ -174,6 +175,9 @@ class SpaceDetailScreen extends ConsumerWidget {
       return const FocusScreen();
     }
 
+    if (spaceId == 'academics') {
+      return const AcademicsScreen();
+    }
     if (spaceId == 'planner') {
       return const PlannerScreen();
     }

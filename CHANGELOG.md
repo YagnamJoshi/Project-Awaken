@@ -13,3 +13,7 @@
 - Expanded automated calculation and persistence tests.
 - Added compatibility for earlier journal backup schemas.
 
+
+## 0.6.0 - Academics core
+
+- Added academic records, schema 4 and journal projections. See docs/STAGE_06.md for limitations.

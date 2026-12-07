@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'tables/core_tables.dart';
 import 'tables/scheduling_tables.dart';
 import 'tables/productivity_tables.dart';
+import 'tables/academic_tables.dart';
 
 part 'awaken_database.g.dart';
 
@@ -29,6 +30,18 @@ part 'awaken_database.g.dart';
     GoalProgressEntries,
     FocusSessions,
     FocusTargets,
+    AcademicProfiles,
+    AcademicSemesters,
+    AcademicSubjects,
+    AcademicAttendance,
+    AcademicAttendanceBaselines,
+    AcademicTimetable,
+    AcademicAssignments,
+    AcademicExaminations,
+    AcademicSyllabusTopics,
+    AcademicGrades,
+    AcademicStudySessions,
+    AcademicResources,
   ],
 )
 class AwakenDatabase extends _$AwakenDatabase {
@@ -37,7 +50,7 @@ class AwakenDatabase extends _$AwakenDatabase {
   AwakenDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -46,7 +59,7 @@ class AwakenDatabase extends _$AwakenDatabase {
       await _createIndexes();
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || from > to || to > 3) {
+      if (from < 1 || from > to || to > 4) {
         throw StateError('Unsupported migration: $from to $to');
       }
 
@@ -67,6 +80,20 @@ class AwakenDatabase extends _$AwakenDatabase {
           await m.createTable(focusTargets);
         }
 
+        if (from < 4) {
+          await m.createTable(academicProfiles);
+          await m.createTable(academicSemesters);
+          await m.createTable(academicSubjects);
+          await m.createTable(academicAttendance);
+          await m.createTable(academicAttendanceBaselines);
+          await m.createTable(academicTimetable);
+          await m.createTable(academicAssignments);
+          await m.createTable(academicExaminations);
+          await m.createTable(academicSyllabusTopics);
+          await m.createTable(academicGrades);
+          await m.createTable(academicStudySessions);
+          await m.createTable(academicResources);
+        }
         await _createIndexes();
       });
     },
