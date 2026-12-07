@@ -9,6 +9,7 @@ import 'tables/core_tables.dart';
 import 'tables/scheduling_tables.dart';
 import 'tables/productivity_tables.dart';
 import 'tables/academic_tables.dart';
+import 'tables/career_tables.dart';
 
 part 'awaken_database.g.dart';
 
@@ -42,6 +43,7 @@ part 'awaken_database.g.dart';
     AcademicGrades,
     AcademicStudySessions,
     AcademicResources,
+    ProfessionalEntries,
   ],
 )
 class AwakenDatabase extends _$AwakenDatabase {
@@ -50,7 +52,7 @@ class AwakenDatabase extends _$AwakenDatabase {
   AwakenDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -59,7 +61,7 @@ class AwakenDatabase extends _$AwakenDatabase {
       await _createIndexes();
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || from > to || to > 4) {
+      if (from < 1 || from > to || to > 5) {
         throw StateError('Unsupported migration: $from to $to');
       }
 
@@ -93,6 +95,9 @@ class AwakenDatabase extends _$AwakenDatabase {
           await m.createTable(academicGrades);
           await m.createTable(academicStudySessions);
           await m.createTable(academicResources);
+        }
+        if (from < 5) {
+          await m.createTable(professionalEntries);
         }
         await _createIndexes();
       });

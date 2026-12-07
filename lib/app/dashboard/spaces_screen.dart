@@ -11,6 +11,7 @@ import '../../features/habits/habits_screen.dart';
 import '../../features/goals/goals_screen.dart';
 import '../../features/focus/focus_screen.dart';
 import '../../features/academics/academics_screen.dart';
+import '../../features/professional/professional_screen.dart';
 
 class SpacesScreen extends ConsumerStatefulWidget {
   const SpacesScreen({super.key});
@@ -177,6 +178,9 @@ class SpaceDetailScreen extends ConsumerWidget {
 
     if (spaceId == 'academics') {
       return const AcademicsScreen();
+    }
+    if (const ['career', 'projects', 'research'].contains(spaceId)) {
+      return ProfessionalScreen(module: spaceId);
     }
     if (spaceId == 'planner') {
       return const PlannerScreen();

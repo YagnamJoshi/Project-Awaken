@@ -114,6 +114,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFF22D3EE),
       group: SpaceGroup.education,
       stage: 7,
+      available: true,
     ),
     SpaceDefinition(
       id: 'projects',
@@ -123,6 +124,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFFA78BFA),
       group: SpaceGroup.education,
       stage: 7,
+      available: true,
     ),
     SpaceDefinition(
       id: 'research',
@@ -132,6 +134,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFFC084FC),
       group: SpaceGroup.education,
       stage: 7,
+      available: true,
     ),
     SpaceDefinition(
       id: 'fitness',
