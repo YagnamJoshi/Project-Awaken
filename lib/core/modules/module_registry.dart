@@ -104,6 +104,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFF60A5FA),
       group: SpaceGroup.education,
       stage: 6,
+      available: true,
     ),
     SpaceDefinition(
       id: 'career',

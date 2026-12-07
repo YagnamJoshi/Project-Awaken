@@ -9871,6 +9871,7186 @@ class FocusTargetsCompanion extends UpdateCompanion<FocusTarget> {
   }
 }
 
+class $AcademicProfilesTable extends AcademicProfiles
+    with TableInfo<$AcademicProfilesTable, AcademicProfile> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _programMeta = const VerificationMeta(
+    'program',
+  );
+  @override
+  late final GeneratedColumn<String> program = GeneratedColumn<String>(
+    'program',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    title,
+    program,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_profiles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicProfile> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('program')) {
+      context.handle(
+        _programMeta,
+        program.isAcceptableOrUnknown(data['program']!, _programMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_programMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicProfile map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicProfile(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      program: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}program'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicProfilesTable createAlias(String alias) {
+    return $AcademicProfilesTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicProfile extends DataClass implements Insertable<AcademicProfile> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String title;
+  final String program;
+  final String notes;
+  const AcademicProfile({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.title,
+    required this.program,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['title'] = Variable<String>(title);
+    map['program'] = Variable<String>(program);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  AcademicProfilesCompanion toCompanion(bool nullToAbsent) {
+    return AcademicProfilesCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      title: Value(title),
+      program: Value(program),
+      notes: Value(notes),
+    );
+  }
+
+  factory AcademicProfile.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicProfile(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      title: serializer.fromJson<String>(json['title']),
+      program: serializer.fromJson<String>(json['program']),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'title': serializer.toJson<String>(title),
+      'program': serializer.toJson<String>(program),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  AcademicProfile copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? title,
+    String? program,
+    String? notes,
+  }) => AcademicProfile(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    title: title ?? this.title,
+    program: program ?? this.program,
+    notes: notes ?? this.notes,
+  );
+  AcademicProfile copyWithCompanion(AcademicProfilesCompanion data) {
+    return AcademicProfile(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      title: data.title.present ? data.title.value : this.title,
+      program: data.program.present ? data.program.value : this.program,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicProfile(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('title: $title, ')
+          ..write('program: $program, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    title,
+    program,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicProfile &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.title == this.title &&
+          other.program == this.program &&
+          other.notes == this.notes);
+}
+
+class AcademicProfilesCompanion extends UpdateCompanion<AcademicProfile> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> title;
+  final Value<String> program;
+  final Value<String> notes;
+  final Value<int> rowid;
+  const AcademicProfilesCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.title = const Value.absent(),
+    this.program = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicProfilesCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String title,
+    required String program,
+    required String notes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       title = Value(title),
+       program = Value(program),
+       notes = Value(notes);
+  static Insertable<AcademicProfile> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? title,
+    Expression<String>? program,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (title != null) 'title': title,
+      if (program != null) 'program': program,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicProfilesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? title,
+    Value<String>? program,
+    Value<String>? notes,
+    Value<int>? rowid,
+  }) {
+    return AcademicProfilesCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      title: title ?? this.title,
+      program: program ?? this.program,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (program.present) {
+      map['program'] = Variable<String>(program.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicProfilesCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('title: $title, ')
+          ..write('program: $program, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicSemestersTable extends AcademicSemesters
+    with TableInfo<$AcademicSemestersTable, AcademicSemester> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicSemestersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<String> endDate = GeneratedColumn<String>(
+    'end_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    title,
+    profileId,
+    startDate,
+    endDate,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_semesters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicSemester> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endDateMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicSemester map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicSemester(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicSemestersTable createAlias(String alias) {
+    return $AcademicSemestersTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicSemester extends DataClass
+    implements Insertable<AcademicSemester> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String title;
+  final String profileId;
+  final String startDate;
+  final String endDate;
+  final String status;
+  const AcademicSemester({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.title,
+    required this.profileId,
+    required this.startDate,
+    required this.endDate,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['title'] = Variable<String>(title);
+    map['profile_id'] = Variable<String>(profileId);
+    map['start_date'] = Variable<String>(startDate);
+    map['end_date'] = Variable<String>(endDate);
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  AcademicSemestersCompanion toCompanion(bool nullToAbsent) {
+    return AcademicSemestersCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      title: Value(title),
+      profileId: Value(profileId),
+      startDate: Value(startDate),
+      endDate: Value(endDate),
+      status: Value(status),
+    );
+  }
+
+  factory AcademicSemester.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicSemester(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      title: serializer.fromJson<String>(json['title']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      endDate: serializer.fromJson<String>(json['endDate']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'title': serializer.toJson<String>(title),
+      'profileId': serializer.toJson<String>(profileId),
+      'startDate': serializer.toJson<String>(startDate),
+      'endDate': serializer.toJson<String>(endDate),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  AcademicSemester copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? title,
+    String? profileId,
+    String? startDate,
+    String? endDate,
+    String? status,
+  }) => AcademicSemester(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    title: title ?? this.title,
+    profileId: profileId ?? this.profileId,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    status: status ?? this.status,
+  );
+  AcademicSemester copyWithCompanion(AcademicSemestersCompanion data) {
+    return AcademicSemester(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      title: data.title.present ? data.title.value : this.title,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicSemester(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('title: $title, ')
+          ..write('profileId: $profileId, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    title,
+    profileId,
+    startDate,
+    endDate,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicSemester &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.title == this.title &&
+          other.profileId == this.profileId &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.status == this.status);
+}
+
+class AcademicSemestersCompanion extends UpdateCompanion<AcademicSemester> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> title;
+  final Value<String> profileId;
+  final Value<String> startDate;
+  final Value<String> endDate;
+  final Value<String> status;
+  final Value<int> rowid;
+  const AcademicSemestersCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.title = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicSemestersCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String title,
+    required String profileId,
+    required String startDate,
+    required String endDate,
+    required String status,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       title = Value(title),
+       profileId = Value(profileId),
+       startDate = Value(startDate),
+       endDate = Value(endDate),
+       status = Value(status);
+  static Insertable<AcademicSemester> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? title,
+    Expression<String>? profileId,
+    Expression<String>? startDate,
+    Expression<String>? endDate,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (title != null) 'title': title,
+      if (profileId != null) 'profile_id': profileId,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicSemestersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? title,
+    Value<String>? profileId,
+    Value<String>? startDate,
+    Value<String>? endDate,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return AcademicSemestersCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      title: title ?? this.title,
+      profileId: profileId ?? this.profileId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<String>(endDate.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicSemestersCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('title: $title, ')
+          ..write('profileId: $profileId, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicSubjectsTable extends AcademicSubjects
+    with TableInfo<$AcademicSubjectsTable, AcademicSubject> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicSubjectsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _semesterIdMeta = const VerificationMeta(
+    'semesterId',
+  );
+  @override
+  late final GeneratedColumn<String> semesterId = GeneratedColumn<String>(
+    'semester_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _creditsMeta = const VerificationMeta(
+    'credits',
+  );
+  @override
+  late final GeneratedColumn<double> credits = GeneratedColumn<double>(
+    'credits',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<double> target = GeneratedColumn<double>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    title,
+    semesterId,
+    code,
+    credits,
+    target,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_subjects';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicSubject> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('semester_id')) {
+      context.handle(
+        _semesterIdMeta,
+        semesterId.isAcceptableOrUnknown(data['semester_id']!, _semesterIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_semesterIdMeta);
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('credits')) {
+      context.handle(
+        _creditsMeta,
+        credits.isAcceptableOrUnknown(data['credits']!, _creditsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creditsMeta);
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicSubject map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicSubject(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      semesterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}semester_id'],
+      )!,
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
+      credits: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}credits'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}target'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicSubjectsTable createAlias(String alias) {
+    return $AcademicSubjectsTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicSubject extends DataClass implements Insertable<AcademicSubject> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String title;
+  final String semesterId;
+  final String code;
+  final double credits;
+  final double target;
+  const AcademicSubject({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.title,
+    required this.semesterId,
+    required this.code,
+    required this.credits,
+    required this.target,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['title'] = Variable<String>(title);
+    map['semester_id'] = Variable<String>(semesterId);
+    map['code'] = Variable<String>(code);
+    map['credits'] = Variable<double>(credits);
+    map['target'] = Variable<double>(target);
+    return map;
+  }
+
+  AcademicSubjectsCompanion toCompanion(bool nullToAbsent) {
+    return AcademicSubjectsCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      title: Value(title),
+      semesterId: Value(semesterId),
+      code: Value(code),
+      credits: Value(credits),
+      target: Value(target),
+    );
+  }
+
+  factory AcademicSubject.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicSubject(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      title: serializer.fromJson<String>(json['title']),
+      semesterId: serializer.fromJson<String>(json['semesterId']),
+      code: serializer.fromJson<String>(json['code']),
+      credits: serializer.fromJson<double>(json['credits']),
+      target: serializer.fromJson<double>(json['target']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'title': serializer.toJson<String>(title),
+      'semesterId': serializer.toJson<String>(semesterId),
+      'code': serializer.toJson<String>(code),
+      'credits': serializer.toJson<double>(credits),
+      'target': serializer.toJson<double>(target),
+    };
+  }
+
+  AcademicSubject copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? title,
+    String? semesterId,
+    String? code,
+    double? credits,
+    double? target,
+  }) => AcademicSubject(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    title: title ?? this.title,
+    semesterId: semesterId ?? this.semesterId,
+    code: code ?? this.code,
+    credits: credits ?? this.credits,
+    target: target ?? this.target,
+  );
+  AcademicSubject copyWithCompanion(AcademicSubjectsCompanion data) {
+    return AcademicSubject(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      title: data.title.present ? data.title.value : this.title,
+      semesterId: data.semesterId.present
+          ? data.semesterId.value
+          : this.semesterId,
+      code: data.code.present ? data.code.value : this.code,
+      credits: data.credits.present ? data.credits.value : this.credits,
+      target: data.target.present ? data.target.value : this.target,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicSubject(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('title: $title, ')
+          ..write('semesterId: $semesterId, ')
+          ..write('code: $code, ')
+          ..write('credits: $credits, ')
+          ..write('target: $target')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    title,
+    semesterId,
+    code,
+    credits,
+    target,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicSubject &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.title == this.title &&
+          other.semesterId == this.semesterId &&
+          other.code == this.code &&
+          other.credits == this.credits &&
+          other.target == this.target);
+}
+
+class AcademicSubjectsCompanion extends UpdateCompanion<AcademicSubject> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> title;
+  final Value<String> semesterId;
+  final Value<String> code;
+  final Value<double> credits;
+  final Value<double> target;
+  final Value<int> rowid;
+  const AcademicSubjectsCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.title = const Value.absent(),
+    this.semesterId = const Value.absent(),
+    this.code = const Value.absent(),
+    this.credits = const Value.absent(),
+    this.target = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicSubjectsCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String title,
+    required String semesterId,
+    required String code,
+    required double credits,
+    required double target,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       title = Value(title),
+       semesterId = Value(semesterId),
+       code = Value(code),
+       credits = Value(credits),
+       target = Value(target);
+  static Insertable<AcademicSubject> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? title,
+    Expression<String>? semesterId,
+    Expression<String>? code,
+    Expression<double>? credits,
+    Expression<double>? target,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (title != null) 'title': title,
+      if (semesterId != null) 'semester_id': semesterId,
+      if (code != null) 'code': code,
+      if (credits != null) 'credits': credits,
+      if (target != null) 'target': target,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicSubjectsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? title,
+    Value<String>? semesterId,
+    Value<String>? code,
+    Value<double>? credits,
+    Value<double>? target,
+    Value<int>? rowid,
+  }) {
+    return AcademicSubjectsCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      title: title ?? this.title,
+      semesterId: semesterId ?? this.semesterId,
+      code: code ?? this.code,
+      credits: credits ?? this.credits,
+      target: target ?? this.target,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (semesterId.present) {
+      map['semester_id'] = Variable<String>(semesterId.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (credits.present) {
+      map['credits'] = Variable<double>(credits.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<double>(target.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicSubjectsCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('title: $title, ')
+          ..write('semesterId: $semesterId, ')
+          ..write('code: $code, ')
+          ..write('credits: $credits, ')
+          ..write('target: $target, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicAttendanceTable extends AcademicAttendance
+    with TableInfo<$AcademicAttendanceTable, AcademicAttendanceRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicAttendanceTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heldMeta = const VerificationMeta('held');
+  @override
+  late final GeneratedColumn<int> held = GeneratedColumn<int>(
+    'held',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _attendedMeta = const VerificationMeta(
+    'attended',
+  );
+  @override
+  late final GeneratedColumn<int> attended = GeneratedColumn<int>(
+    'attended',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    date,
+    held,
+    attended,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_attendance';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicAttendanceRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('held')) {
+      context.handle(
+        _heldMeta,
+        held.isAcceptableOrUnknown(data['held']!, _heldMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_heldMeta);
+    }
+    if (data.containsKey('attended')) {
+      context.handle(
+        _attendedMeta,
+        attended.isAcceptableOrUnknown(data['attended']!, _attendedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_attendedMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicAttendanceRecord map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicAttendanceRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      held: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}held'],
+      )!,
+      attended: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}attended'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicAttendanceTable createAlias(String alias) {
+    return $AcademicAttendanceTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicAttendanceRecord extends DataClass
+    implements Insertable<AcademicAttendanceRecord> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String date;
+  final int held;
+  final int attended;
+  const AcademicAttendanceRecord({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.date,
+    required this.held,
+    required this.attended,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['date'] = Variable<String>(date);
+    map['held'] = Variable<int>(held);
+    map['attended'] = Variable<int>(attended);
+    return map;
+  }
+
+  AcademicAttendanceCompanion toCompanion(bool nullToAbsent) {
+    return AcademicAttendanceCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      date: Value(date),
+      held: Value(held),
+      attended: Value(attended),
+    );
+  }
+
+  factory AcademicAttendanceRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicAttendanceRecord(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      date: serializer.fromJson<String>(json['date']),
+      held: serializer.fromJson<int>(json['held']),
+      attended: serializer.fromJson<int>(json['attended']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'date': serializer.toJson<String>(date),
+      'held': serializer.toJson<int>(held),
+      'attended': serializer.toJson<int>(attended),
+    };
+  }
+
+  AcademicAttendanceRecord copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? date,
+    int? held,
+    int? attended,
+  }) => AcademicAttendanceRecord(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    date: date ?? this.date,
+    held: held ?? this.held,
+    attended: attended ?? this.attended,
+  );
+  AcademicAttendanceRecord copyWithCompanion(AcademicAttendanceCompanion data) {
+    return AcademicAttendanceRecord(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      date: data.date.present ? data.date.value : this.date,
+      held: data.held.present ? data.held.value : this.held,
+      attended: data.attended.present ? data.attended.value : this.attended,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicAttendanceRecord(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('date: $date, ')
+          ..write('held: $held, ')
+          ..write('attended: $attended')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    date,
+    held,
+    attended,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicAttendanceRecord &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.date == this.date &&
+          other.held == this.held &&
+          other.attended == this.attended);
+}
+
+class AcademicAttendanceCompanion
+    extends UpdateCompanion<AcademicAttendanceRecord> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> date;
+  final Value<int> held;
+  final Value<int> attended;
+  final Value<int> rowid;
+  const AcademicAttendanceCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.held = const Value.absent(),
+    this.attended = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicAttendanceCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String date,
+    required int held,
+    required int attended,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       date = Value(date),
+       held = Value(held),
+       attended = Value(attended);
+  static Insertable<AcademicAttendanceRecord> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? date,
+    Expression<int>? held,
+    Expression<int>? attended,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (date != null) 'date': date,
+      if (held != null) 'held': held,
+      if (attended != null) 'attended': attended,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicAttendanceCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? date,
+    Value<int>? held,
+    Value<int>? attended,
+    Value<int>? rowid,
+  }) {
+    return AcademicAttendanceCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      date: date ?? this.date,
+      held: held ?? this.held,
+      attended: attended ?? this.attended,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (held.present) {
+      map['held'] = Variable<int>(held.value);
+    }
+    if (attended.present) {
+      map['attended'] = Variable<int>(attended.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicAttendanceCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('date: $date, ')
+          ..write('held: $held, ')
+          ..write('attended: $attended, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicAttendanceBaselinesTable extends AcademicAttendanceBaselines
+    with
+        TableInfo<
+          $AcademicAttendanceBaselinesTable,
+          AcademicAttendanceBaseline
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicAttendanceBaselinesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heldMeta = const VerificationMeta('held');
+  @override
+  late final GeneratedColumn<int> held = GeneratedColumn<int>(
+    'held',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _attendedMeta = const VerificationMeta(
+    'attended',
+  );
+  @override
+  late final GeneratedColumn<int> attended = GeneratedColumn<int>(
+    'attended',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    date,
+    held,
+    attended,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_attendance_baselines';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicAttendanceBaseline> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('held')) {
+      context.handle(
+        _heldMeta,
+        held.isAcceptableOrUnknown(data['held']!, _heldMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_heldMeta);
+    }
+    if (data.containsKey('attended')) {
+      context.handle(
+        _attendedMeta,
+        attended.isAcceptableOrUnknown(data['attended']!, _attendedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_attendedMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicAttendanceBaseline map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicAttendanceBaseline(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      held: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}held'],
+      )!,
+      attended: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}attended'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicAttendanceBaselinesTable createAlias(String alias) {
+    return $AcademicAttendanceBaselinesTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicAttendanceBaseline extends DataClass
+    implements Insertable<AcademicAttendanceBaseline> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String date;
+  final int held;
+  final int attended;
+  const AcademicAttendanceBaseline({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.date,
+    required this.held,
+    required this.attended,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['date'] = Variable<String>(date);
+    map['held'] = Variable<int>(held);
+    map['attended'] = Variable<int>(attended);
+    return map;
+  }
+
+  AcademicAttendanceBaselinesCompanion toCompanion(bool nullToAbsent) {
+    return AcademicAttendanceBaselinesCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      date: Value(date),
+      held: Value(held),
+      attended: Value(attended),
+    );
+  }
+
+  factory AcademicAttendanceBaseline.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicAttendanceBaseline(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      date: serializer.fromJson<String>(json['date']),
+      held: serializer.fromJson<int>(json['held']),
+      attended: serializer.fromJson<int>(json['attended']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'date': serializer.toJson<String>(date),
+      'held': serializer.toJson<int>(held),
+      'attended': serializer.toJson<int>(attended),
+    };
+  }
+
+  AcademicAttendanceBaseline copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? date,
+    int? held,
+    int? attended,
+  }) => AcademicAttendanceBaseline(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    date: date ?? this.date,
+    held: held ?? this.held,
+    attended: attended ?? this.attended,
+  );
+  AcademicAttendanceBaseline copyWithCompanion(
+    AcademicAttendanceBaselinesCompanion data,
+  ) {
+    return AcademicAttendanceBaseline(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      date: data.date.present ? data.date.value : this.date,
+      held: data.held.present ? data.held.value : this.held,
+      attended: data.attended.present ? data.attended.value : this.attended,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicAttendanceBaseline(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('date: $date, ')
+          ..write('held: $held, ')
+          ..write('attended: $attended')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    date,
+    held,
+    attended,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicAttendanceBaseline &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.date == this.date &&
+          other.held == this.held &&
+          other.attended == this.attended);
+}
+
+class AcademicAttendanceBaselinesCompanion
+    extends UpdateCompanion<AcademicAttendanceBaseline> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> date;
+  final Value<int> held;
+  final Value<int> attended;
+  final Value<int> rowid;
+  const AcademicAttendanceBaselinesCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.held = const Value.absent(),
+    this.attended = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicAttendanceBaselinesCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String date,
+    required int held,
+    required int attended,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       date = Value(date),
+       held = Value(held),
+       attended = Value(attended);
+  static Insertable<AcademicAttendanceBaseline> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? date,
+    Expression<int>? held,
+    Expression<int>? attended,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (date != null) 'date': date,
+      if (held != null) 'held': held,
+      if (attended != null) 'attended': attended,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicAttendanceBaselinesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? date,
+    Value<int>? held,
+    Value<int>? attended,
+    Value<int>? rowid,
+  }) {
+    return AcademicAttendanceBaselinesCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      date: date ?? this.date,
+      held: held ?? this.held,
+      attended: attended ?? this.attended,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (held.present) {
+      map['held'] = Variable<int>(held.value);
+    }
+    if (attended.present) {
+      map['attended'] = Variable<int>(attended.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicAttendanceBaselinesCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('date: $date, ')
+          ..write('held: $held, ')
+          ..write('attended: $attended, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicTimetableTable extends AcademicTimetable
+    with TableInfo<$AcademicTimetableTable, AcademicTimetableRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicTimetableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weekdayMeta = const VerificationMeta(
+    'weekday',
+  );
+  @override
+  late final GeneratedColumn<int> weekday = GeneratedColumn<int>(
+    'weekday',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startMeta = const VerificationMeta('start');
+  @override
+  late final GeneratedColumn<String> start = GeneratedColumn<String>(
+    'start',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endMeta = const VerificationMeta('end');
+  @override
+  late final GeneratedColumn<String> end = GeneratedColumn<String>(
+    'end',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roomMeta = const VerificationMeta('room');
+  @override
+  late final GeneratedColumn<String> room = GeneratedColumn<String>(
+    'room',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    weekday,
+    start,
+    end,
+    room,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_timetable';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicTimetableRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('weekday')) {
+      context.handle(
+        _weekdayMeta,
+        weekday.isAcceptableOrUnknown(data['weekday']!, _weekdayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_weekdayMeta);
+    }
+    if (data.containsKey('start')) {
+      context.handle(
+        _startMeta,
+        start.isAcceptableOrUnknown(data['start']!, _startMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startMeta);
+    }
+    if (data.containsKey('end')) {
+      context.handle(
+        _endMeta,
+        end.isAcceptableOrUnknown(data['end']!, _endMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endMeta);
+    }
+    if (data.containsKey('room')) {
+      context.handle(
+        _roomMeta,
+        room.isAcceptableOrUnknown(data['room']!, _roomMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roomMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicTimetableRecord map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicTimetableRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      weekday: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekday'],
+      )!,
+      start: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start'],
+      )!,
+      end: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end'],
+      )!,
+      room: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}room'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicTimetableTable createAlias(String alias) {
+    return $AcademicTimetableTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicTimetableRecord extends DataClass
+    implements Insertable<AcademicTimetableRecord> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final int weekday;
+  final String start;
+  final String end;
+  final String room;
+  const AcademicTimetableRecord({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.weekday,
+    required this.start,
+    required this.end,
+    required this.room,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['weekday'] = Variable<int>(weekday);
+    map['start'] = Variable<String>(start);
+    map['end'] = Variable<String>(end);
+    map['room'] = Variable<String>(room);
+    return map;
+  }
+
+  AcademicTimetableCompanion toCompanion(bool nullToAbsent) {
+    return AcademicTimetableCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      weekday: Value(weekday),
+      start: Value(start),
+      end: Value(end),
+      room: Value(room),
+    );
+  }
+
+  factory AcademicTimetableRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicTimetableRecord(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      weekday: serializer.fromJson<int>(json['weekday']),
+      start: serializer.fromJson<String>(json['start']),
+      end: serializer.fromJson<String>(json['end']),
+      room: serializer.fromJson<String>(json['room']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'weekday': serializer.toJson<int>(weekday),
+      'start': serializer.toJson<String>(start),
+      'end': serializer.toJson<String>(end),
+      'room': serializer.toJson<String>(room),
+    };
+  }
+
+  AcademicTimetableRecord copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    int? weekday,
+    String? start,
+    String? end,
+    String? room,
+  }) => AcademicTimetableRecord(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    weekday: weekday ?? this.weekday,
+    start: start ?? this.start,
+    end: end ?? this.end,
+    room: room ?? this.room,
+  );
+  AcademicTimetableRecord copyWithCompanion(AcademicTimetableCompanion data) {
+    return AcademicTimetableRecord(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      weekday: data.weekday.present ? data.weekday.value : this.weekday,
+      start: data.start.present ? data.start.value : this.start,
+      end: data.end.present ? data.end.value : this.end,
+      room: data.room.present ? data.room.value : this.room,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicTimetableRecord(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('weekday: $weekday, ')
+          ..write('start: $start, ')
+          ..write('end: $end, ')
+          ..write('room: $room')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    weekday,
+    start,
+    end,
+    room,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicTimetableRecord &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.weekday == this.weekday &&
+          other.start == this.start &&
+          other.end == this.end &&
+          other.room == this.room);
+}
+
+class AcademicTimetableCompanion
+    extends UpdateCompanion<AcademicTimetableRecord> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<int> weekday;
+  final Value<String> start;
+  final Value<String> end;
+  final Value<String> room;
+  final Value<int> rowid;
+  const AcademicTimetableCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.weekday = const Value.absent(),
+    this.start = const Value.absent(),
+    this.end = const Value.absent(),
+    this.room = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicTimetableCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required int weekday,
+    required String start,
+    required String end,
+    required String room,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       weekday = Value(weekday),
+       start = Value(start),
+       end = Value(end),
+       room = Value(room);
+  static Insertable<AcademicTimetableRecord> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<int>? weekday,
+    Expression<String>? start,
+    Expression<String>? end,
+    Expression<String>? room,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (weekday != null) 'weekday': weekday,
+      if (start != null) 'start': start,
+      if (end != null) 'end': end,
+      if (room != null) 'room': room,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicTimetableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<int>? weekday,
+    Value<String>? start,
+    Value<String>? end,
+    Value<String>? room,
+    Value<int>? rowid,
+  }) {
+    return AcademicTimetableCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      weekday: weekday ?? this.weekday,
+      start: start ?? this.start,
+      end: end ?? this.end,
+      room: room ?? this.room,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (weekday.present) {
+      map['weekday'] = Variable<int>(weekday.value);
+    }
+    if (start.present) {
+      map['start'] = Variable<String>(start.value);
+    }
+    if (end.present) {
+      map['end'] = Variable<String>(end.value);
+    }
+    if (room.present) {
+      map['room'] = Variable<String>(room.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicTimetableCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('weekday: $weekday, ')
+          ..write('start: $start, ')
+          ..write('end: $end, ')
+          ..write('room: $room, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicAssignmentsTable extends AcademicAssignments
+    with TableInfo<$AcademicAssignmentsTable, AcademicAssignment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicAssignmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    date,
+    status,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_assignments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicAssignment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicAssignment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicAssignment(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicAssignmentsTable createAlias(String alias) {
+    return $AcademicAssignmentsTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicAssignment extends DataClass
+    implements Insertable<AcademicAssignment> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String title;
+  final String date;
+  final String status;
+  final String notes;
+  const AcademicAssignment({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.title,
+    required this.date,
+    required this.status,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['title'] = Variable<String>(title);
+    map['date'] = Variable<String>(date);
+    map['status'] = Variable<String>(status);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  AcademicAssignmentsCompanion toCompanion(bool nullToAbsent) {
+    return AcademicAssignmentsCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      title: Value(title),
+      date: Value(date),
+      status: Value(status),
+      notes: Value(notes),
+    );
+  }
+
+  factory AcademicAssignment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicAssignment(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      title: serializer.fromJson<String>(json['title']),
+      date: serializer.fromJson<String>(json['date']),
+      status: serializer.fromJson<String>(json['status']),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'title': serializer.toJson<String>(title),
+      'date': serializer.toJson<String>(date),
+      'status': serializer.toJson<String>(status),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  AcademicAssignment copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? title,
+    String? date,
+    String? status,
+    String? notes,
+  }) => AcademicAssignment(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    title: title ?? this.title,
+    date: date ?? this.date,
+    status: status ?? this.status,
+    notes: notes ?? this.notes,
+  );
+  AcademicAssignment copyWithCompanion(AcademicAssignmentsCompanion data) {
+    return AcademicAssignment(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      title: data.title.present ? data.title.value : this.title,
+      date: data.date.present ? data.date.value : this.date,
+      status: data.status.present ? data.status.value : this.status,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicAssignment(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('date: $date, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    date,
+    status,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicAssignment &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.title == this.title &&
+          other.date == this.date &&
+          other.status == this.status &&
+          other.notes == this.notes);
+}
+
+class AcademicAssignmentsCompanion extends UpdateCompanion<AcademicAssignment> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> title;
+  final Value<String> date;
+  final Value<String> status;
+  final Value<String> notes;
+  final Value<int> rowid;
+  const AcademicAssignmentsCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.date = const Value.absent(),
+    this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicAssignmentsCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String title,
+    required String date,
+    required String status,
+    required String notes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       title = Value(title),
+       date = Value(date),
+       status = Value(status),
+       notes = Value(notes);
+  static Insertable<AcademicAssignment> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? title,
+    Expression<String>? date,
+    Expression<String>? status,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (title != null) 'title': title,
+      if (date != null) 'date': date,
+      if (status != null) 'status': status,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicAssignmentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? title,
+    Value<String>? date,
+    Value<String>? status,
+    Value<String>? notes,
+    Value<int>? rowid,
+  }) {
+    return AcademicAssignmentsCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      title: title ?? this.title,
+      date: date ?? this.date,
+      status: status ?? this.status,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicAssignmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('date: $date, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicExaminationsTable extends AcademicExaminations
+    with TableInfo<$AcademicExaminationsTable, AcademicExamination> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicExaminationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startMeta = const VerificationMeta('start');
+  @override
+  late final GeneratedColumn<String> start = GeneratedColumn<String>(
+    'start',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roomMeta = const VerificationMeta('room');
+  @override
+  late final GeneratedColumn<String> room = GeneratedColumn<String>(
+    'room',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    date,
+    start,
+    room,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_examinations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicExamination> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('start')) {
+      context.handle(
+        _startMeta,
+        start.isAcceptableOrUnknown(data['start']!, _startMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startMeta);
+    }
+    if (data.containsKey('room')) {
+      context.handle(
+        _roomMeta,
+        room.isAcceptableOrUnknown(data['room']!, _roomMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roomMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicExamination map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicExamination(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      start: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start'],
+      )!,
+      room: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}room'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicExaminationsTable createAlias(String alias) {
+    return $AcademicExaminationsTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicExamination extends DataClass
+    implements Insertable<AcademicExamination> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String title;
+  final String date;
+  final String start;
+  final String room;
+  final String notes;
+  const AcademicExamination({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.title,
+    required this.date,
+    required this.start,
+    required this.room,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['title'] = Variable<String>(title);
+    map['date'] = Variable<String>(date);
+    map['start'] = Variable<String>(start);
+    map['room'] = Variable<String>(room);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  AcademicExaminationsCompanion toCompanion(bool nullToAbsent) {
+    return AcademicExaminationsCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      title: Value(title),
+      date: Value(date),
+      start: Value(start),
+      room: Value(room),
+      notes: Value(notes),
+    );
+  }
+
+  factory AcademicExamination.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicExamination(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      title: serializer.fromJson<String>(json['title']),
+      date: serializer.fromJson<String>(json['date']),
+      start: serializer.fromJson<String>(json['start']),
+      room: serializer.fromJson<String>(json['room']),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'title': serializer.toJson<String>(title),
+      'date': serializer.toJson<String>(date),
+      'start': serializer.toJson<String>(start),
+      'room': serializer.toJson<String>(room),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  AcademicExamination copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? title,
+    String? date,
+    String? start,
+    String? room,
+    String? notes,
+  }) => AcademicExamination(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    title: title ?? this.title,
+    date: date ?? this.date,
+    start: start ?? this.start,
+    room: room ?? this.room,
+    notes: notes ?? this.notes,
+  );
+  AcademicExamination copyWithCompanion(AcademicExaminationsCompanion data) {
+    return AcademicExamination(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      title: data.title.present ? data.title.value : this.title,
+      date: data.date.present ? data.date.value : this.date,
+      start: data.start.present ? data.start.value : this.start,
+      room: data.room.present ? data.room.value : this.room,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicExamination(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('date: $date, ')
+          ..write('start: $start, ')
+          ..write('room: $room, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    date,
+    start,
+    room,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicExamination &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.title == this.title &&
+          other.date == this.date &&
+          other.start == this.start &&
+          other.room == this.room &&
+          other.notes == this.notes);
+}
+
+class AcademicExaminationsCompanion
+    extends UpdateCompanion<AcademicExamination> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> title;
+  final Value<String> date;
+  final Value<String> start;
+  final Value<String> room;
+  final Value<String> notes;
+  final Value<int> rowid;
+  const AcademicExaminationsCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.date = const Value.absent(),
+    this.start = const Value.absent(),
+    this.room = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicExaminationsCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String title,
+    required String date,
+    required String start,
+    required String room,
+    required String notes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       title = Value(title),
+       date = Value(date),
+       start = Value(start),
+       room = Value(room),
+       notes = Value(notes);
+  static Insertable<AcademicExamination> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? title,
+    Expression<String>? date,
+    Expression<String>? start,
+    Expression<String>? room,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (title != null) 'title': title,
+      if (date != null) 'date': date,
+      if (start != null) 'start': start,
+      if (room != null) 'room': room,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicExaminationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? title,
+    Value<String>? date,
+    Value<String>? start,
+    Value<String>? room,
+    Value<String>? notes,
+    Value<int>? rowid,
+  }) {
+    return AcademicExaminationsCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      title: title ?? this.title,
+      date: date ?? this.date,
+      start: start ?? this.start,
+      room: room ?? this.room,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (start.present) {
+      map['start'] = Variable<String>(start.value);
+    }
+    if (room.present) {
+      map['room'] = Variable<String>(room.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicExaminationsCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('date: $date, ')
+          ..write('start: $start, ')
+          ..write('room: $room, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicSyllabusTopicsTable extends AcademicSyllabusTopics
+    with TableInfo<$AcademicSyllabusTopicsTable, AcademicSyllabusTopic> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicSyllabusTopicsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    status,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_syllabus_topics';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicSyllabusTopic> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicSyllabusTopic map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicSyllabusTopic(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicSyllabusTopicsTable createAlias(String alias) {
+    return $AcademicSyllabusTopicsTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicSyllabusTopic extends DataClass
+    implements Insertable<AcademicSyllabusTopic> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String title;
+  final String status;
+  final String notes;
+  const AcademicSyllabusTopic({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.title,
+    required this.status,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['title'] = Variable<String>(title);
+    map['status'] = Variable<String>(status);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  AcademicSyllabusTopicsCompanion toCompanion(bool nullToAbsent) {
+    return AcademicSyllabusTopicsCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      title: Value(title),
+      status: Value(status),
+      notes: Value(notes),
+    );
+  }
+
+  factory AcademicSyllabusTopic.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicSyllabusTopic(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      title: serializer.fromJson<String>(json['title']),
+      status: serializer.fromJson<String>(json['status']),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'title': serializer.toJson<String>(title),
+      'status': serializer.toJson<String>(status),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  AcademicSyllabusTopic copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? title,
+    String? status,
+    String? notes,
+  }) => AcademicSyllabusTopic(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    title: title ?? this.title,
+    status: status ?? this.status,
+    notes: notes ?? this.notes,
+  );
+  AcademicSyllabusTopic copyWithCompanion(
+    AcademicSyllabusTopicsCompanion data,
+  ) {
+    return AcademicSyllabusTopic(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      title: data.title.present ? data.title.value : this.title,
+      status: data.status.present ? data.status.value : this.status,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicSyllabusTopic(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    status,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicSyllabusTopic &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.title == this.title &&
+          other.status == this.status &&
+          other.notes == this.notes);
+}
+
+class AcademicSyllabusTopicsCompanion
+    extends UpdateCompanion<AcademicSyllabusTopic> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> title;
+  final Value<String> status;
+  final Value<String> notes;
+  final Value<int> rowid;
+  const AcademicSyllabusTopicsCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicSyllabusTopicsCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String title,
+    required String status,
+    required String notes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       title = Value(title),
+       status = Value(status),
+       notes = Value(notes);
+  static Insertable<AcademicSyllabusTopic> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? title,
+    Expression<String>? status,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (title != null) 'title': title,
+      if (status != null) 'status': status,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicSyllabusTopicsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? title,
+    Value<String>? status,
+    Value<String>? notes,
+    Value<int>? rowid,
+  }) {
+    return AcademicSyllabusTopicsCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      title: title ?? this.title,
+      status: status ?? this.status,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicSyllabusTopicsCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicGradesTable extends AcademicGrades
+    with TableInfo<$AcademicGradesTable, AcademicGrade> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicGradesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _earnedMeta = const VerificationMeta('earned');
+  @override
+  late final GeneratedColumn<double> earned = GeneratedColumn<double>(
+    'earned',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _maximumMeta = const VerificationMeta(
+    'maximum',
+  );
+  @override
+  late final GeneratedColumn<double> maximum = GeneratedColumn<double>(
+    'maximum',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gradePointMeta = const VerificationMeta(
+    'gradePoint',
+  );
+  @override
+  late final GeneratedColumn<double> gradePoint = GeneratedColumn<double>(
+    'grade_point',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    earned,
+    maximum,
+    gradePoint,
+    kind,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_grades';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicGrade> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('earned')) {
+      context.handle(
+        _earnedMeta,
+        earned.isAcceptableOrUnknown(data['earned']!, _earnedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_earnedMeta);
+    }
+    if (data.containsKey('maximum')) {
+      context.handle(
+        _maximumMeta,
+        maximum.isAcceptableOrUnknown(data['maximum']!, _maximumMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_maximumMeta);
+    }
+    if (data.containsKey('grade_point')) {
+      context.handle(
+        _gradePointMeta,
+        gradePoint.isAcceptableOrUnknown(data['grade_point']!, _gradePointMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gradePointMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicGrade map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicGrade(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      earned: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}earned'],
+      )!,
+      maximum: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}maximum'],
+      )!,
+      gradePoint: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}grade_point'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicGradesTable createAlias(String alias) {
+    return $AcademicGradesTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicGrade extends DataClass implements Insertable<AcademicGrade> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String title;
+  final double earned;
+  final double maximum;
+  final double gradePoint;
+  final String kind;
+  const AcademicGrade({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.title,
+    required this.earned,
+    required this.maximum,
+    required this.gradePoint,
+    required this.kind,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['title'] = Variable<String>(title);
+    map['earned'] = Variable<double>(earned);
+    map['maximum'] = Variable<double>(maximum);
+    map['grade_point'] = Variable<double>(gradePoint);
+    map['kind'] = Variable<String>(kind);
+    return map;
+  }
+
+  AcademicGradesCompanion toCompanion(bool nullToAbsent) {
+    return AcademicGradesCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      title: Value(title),
+      earned: Value(earned),
+      maximum: Value(maximum),
+      gradePoint: Value(gradePoint),
+      kind: Value(kind),
+    );
+  }
+
+  factory AcademicGrade.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicGrade(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      title: serializer.fromJson<String>(json['title']),
+      earned: serializer.fromJson<double>(json['earned']),
+      maximum: serializer.fromJson<double>(json['maximum']),
+      gradePoint: serializer.fromJson<double>(json['gradePoint']),
+      kind: serializer.fromJson<String>(json['kind']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'title': serializer.toJson<String>(title),
+      'earned': serializer.toJson<double>(earned),
+      'maximum': serializer.toJson<double>(maximum),
+      'gradePoint': serializer.toJson<double>(gradePoint),
+      'kind': serializer.toJson<String>(kind),
+    };
+  }
+
+  AcademicGrade copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? title,
+    double? earned,
+    double? maximum,
+    double? gradePoint,
+    String? kind,
+  }) => AcademicGrade(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    title: title ?? this.title,
+    earned: earned ?? this.earned,
+    maximum: maximum ?? this.maximum,
+    gradePoint: gradePoint ?? this.gradePoint,
+    kind: kind ?? this.kind,
+  );
+  AcademicGrade copyWithCompanion(AcademicGradesCompanion data) {
+    return AcademicGrade(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      title: data.title.present ? data.title.value : this.title,
+      earned: data.earned.present ? data.earned.value : this.earned,
+      maximum: data.maximum.present ? data.maximum.value : this.maximum,
+      gradePoint: data.gradePoint.present
+          ? data.gradePoint.value
+          : this.gradePoint,
+      kind: data.kind.present ? data.kind.value : this.kind,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicGrade(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('earned: $earned, ')
+          ..write('maximum: $maximum, ')
+          ..write('gradePoint: $gradePoint, ')
+          ..write('kind: $kind')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    earned,
+    maximum,
+    gradePoint,
+    kind,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicGrade &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.title == this.title &&
+          other.earned == this.earned &&
+          other.maximum == this.maximum &&
+          other.gradePoint == this.gradePoint &&
+          other.kind == this.kind);
+}
+
+class AcademicGradesCompanion extends UpdateCompanion<AcademicGrade> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> title;
+  final Value<double> earned;
+  final Value<double> maximum;
+  final Value<double> gradePoint;
+  final Value<String> kind;
+  final Value<int> rowid;
+  const AcademicGradesCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.earned = const Value.absent(),
+    this.maximum = const Value.absent(),
+    this.gradePoint = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicGradesCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String title,
+    required double earned,
+    required double maximum,
+    required double gradePoint,
+    required String kind,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       title = Value(title),
+       earned = Value(earned),
+       maximum = Value(maximum),
+       gradePoint = Value(gradePoint),
+       kind = Value(kind);
+  static Insertable<AcademicGrade> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? title,
+    Expression<double>? earned,
+    Expression<double>? maximum,
+    Expression<double>? gradePoint,
+    Expression<String>? kind,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (title != null) 'title': title,
+      if (earned != null) 'earned': earned,
+      if (maximum != null) 'maximum': maximum,
+      if (gradePoint != null) 'grade_point': gradePoint,
+      if (kind != null) 'kind': kind,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicGradesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? title,
+    Value<double>? earned,
+    Value<double>? maximum,
+    Value<double>? gradePoint,
+    Value<String>? kind,
+    Value<int>? rowid,
+  }) {
+    return AcademicGradesCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      title: title ?? this.title,
+      earned: earned ?? this.earned,
+      maximum: maximum ?? this.maximum,
+      gradePoint: gradePoint ?? this.gradePoint,
+      kind: kind ?? this.kind,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (earned.present) {
+      map['earned'] = Variable<double>(earned.value);
+    }
+    if (maximum.present) {
+      map['maximum'] = Variable<double>(maximum.value);
+    }
+    if (gradePoint.present) {
+      map['grade_point'] = Variable<double>(gradePoint.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicGradesCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('earned: $earned, ')
+          ..write('maximum: $maximum, ')
+          ..write('gradePoint: $gradePoint, ')
+          ..write('kind: $kind, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicStudySessionsTable extends AcademicStudySessions
+    with TableInfo<$AcademicStudySessionsTable, AcademicStudySession> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicStudySessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minutesMeta = const VerificationMeta(
+    'minutes',
+  );
+  @override
+  late final GeneratedColumn<int> minutes = GeneratedColumn<int>(
+    'minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    date,
+    minutes,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_study_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicStudySession> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('minutes')) {
+      context.handle(
+        _minutesMeta,
+        minutes.isAcceptableOrUnknown(data['minutes']!, _minutesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_minutesMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicStudySession map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicStudySession(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      minutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}minutes'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicStudySessionsTable createAlias(String alias) {
+    return $AcademicStudySessionsTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicStudySession extends DataClass
+    implements Insertable<AcademicStudySession> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String date;
+  final int minutes;
+  final String notes;
+  const AcademicStudySession({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.date,
+    required this.minutes,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['date'] = Variable<String>(date);
+    map['minutes'] = Variable<int>(minutes);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  AcademicStudySessionsCompanion toCompanion(bool nullToAbsent) {
+    return AcademicStudySessionsCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      date: Value(date),
+      minutes: Value(minutes),
+      notes: Value(notes),
+    );
+  }
+
+  factory AcademicStudySession.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicStudySession(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      date: serializer.fromJson<String>(json['date']),
+      minutes: serializer.fromJson<int>(json['minutes']),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'date': serializer.toJson<String>(date),
+      'minutes': serializer.toJson<int>(minutes),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  AcademicStudySession copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? date,
+    int? minutes,
+    String? notes,
+  }) => AcademicStudySession(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    date: date ?? this.date,
+    minutes: minutes ?? this.minutes,
+    notes: notes ?? this.notes,
+  );
+  AcademicStudySession copyWithCompanion(AcademicStudySessionsCompanion data) {
+    return AcademicStudySession(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      date: data.date.present ? data.date.value : this.date,
+      minutes: data.minutes.present ? data.minutes.value : this.minutes,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicStudySession(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('date: $date, ')
+          ..write('minutes: $minutes, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    date,
+    minutes,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicStudySession &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.date == this.date &&
+          other.minutes == this.minutes &&
+          other.notes == this.notes);
+}
+
+class AcademicStudySessionsCompanion
+    extends UpdateCompanion<AcademicStudySession> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> date;
+  final Value<int> minutes;
+  final Value<String> notes;
+  final Value<int> rowid;
+  const AcademicStudySessionsCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.minutes = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicStudySessionsCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String date,
+    required int minutes,
+    required String notes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       date = Value(date),
+       minutes = Value(minutes),
+       notes = Value(notes);
+  static Insertable<AcademicStudySession> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? date,
+    Expression<int>? minutes,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (date != null) 'date': date,
+      if (minutes != null) 'minutes': minutes,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicStudySessionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? date,
+    Value<int>? minutes,
+    Value<String>? notes,
+    Value<int>? rowid,
+  }) {
+    return AcademicStudySessionsCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      date: date ?? this.date,
+      minutes: minutes ?? this.minutes,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (minutes.present) {
+      map['minutes'] = Variable<int>(minutes.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicStudySessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('date: $date, ')
+          ..write('minutes: $minutes, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AcademicResourcesTable extends AcademicResources
+    with TableInfo<$AcademicResourcesTable, AcademicResource> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AcademicResourcesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _linkMeta = const VerificationMeta('link');
+  @override
+  late final GeneratedColumn<String> link = GeneratedColumn<String>(
+    'link',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    link,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'academic_resources';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AcademicResource> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subjectIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('link')) {
+      context.handle(
+        _linkMeta,
+        link.isAcceptableOrUnknown(data['link']!, _linkMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_linkMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AcademicResource map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AcademicResource(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      link: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}link'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $AcademicResourcesTable createAlias(String alias) {
+    return $AcademicResourcesTable(attachedDatabase, alias);
+  }
+}
+
+class AcademicResource extends DataClass
+    implements Insertable<AcademicResource> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String subjectId;
+  final String title;
+  final String link;
+  final String notes;
+  const AcademicResource({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.subjectId,
+    required this.title,
+    required this.link,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['subject_id'] = Variable<String>(subjectId);
+    map['title'] = Variable<String>(title);
+    map['link'] = Variable<String>(link);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  AcademicResourcesCompanion toCompanion(bool nullToAbsent) {
+    return AcademicResourcesCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      subjectId: Value(subjectId),
+      title: Value(title),
+      link: Value(link),
+      notes: Value(notes),
+    );
+  }
+
+  factory AcademicResource.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AcademicResource(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      subjectId: serializer.fromJson<String>(json['subjectId']),
+      title: serializer.fromJson<String>(json['title']),
+      link: serializer.fromJson<String>(json['link']),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'subjectId': serializer.toJson<String>(subjectId),
+      'title': serializer.toJson<String>(title),
+      'link': serializer.toJson<String>(link),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  AcademicResource copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? subjectId,
+    String? title,
+    String? link,
+    String? notes,
+  }) => AcademicResource(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    subjectId: subjectId ?? this.subjectId,
+    title: title ?? this.title,
+    link: link ?? this.link,
+    notes: notes ?? this.notes,
+  );
+  AcademicResource copyWithCompanion(AcademicResourcesCompanion data) {
+    return AcademicResource(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      title: data.title.present ? data.title.value : this.title,
+      link: data.link.present ? data.link.value : this.link,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicResource(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('link: $link, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    subjectId,
+    title,
+    link,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AcademicResource &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.subjectId == this.subjectId &&
+          other.title == this.title &&
+          other.link == this.link &&
+          other.notes == this.notes);
+}
+
+class AcademicResourcesCompanion extends UpdateCompanion<AcademicResource> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> subjectId;
+  final Value<String> title;
+  final Value<String> link;
+  final Value<String> notes;
+  final Value<int> rowid;
+  const AcademicResourcesCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.link = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AcademicResourcesCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String subjectId,
+    required String title,
+    required String link,
+    required String notes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       subjectId = Value(subjectId),
+       title = Value(title),
+       link = Value(link),
+       notes = Value(notes);
+  static Insertable<AcademicResource> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? subjectId,
+    Expression<String>? title,
+    Expression<String>? link,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (title != null) 'title': title,
+      if (link != null) 'link': link,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AcademicResourcesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? subjectId,
+    Value<String>? title,
+    Value<String>? link,
+    Value<String>? notes,
+    Value<int>? rowid,
+  }) {
+    return AcademicResourcesCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      subjectId: subjectId ?? this.subjectId,
+      title: title ?? this.title,
+      link: link ?? this.link,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (link.present) {
+      map['link'] = Variable<String>(link.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AcademicResourcesCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('link: $link, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AwakenDatabase extends GeneratedDatabase {
   _$AwakenDatabase(QueryExecutor e) : super(e);
   $AwakenDatabaseManager get managers => $AwakenDatabaseManager(this);
@@ -9897,6 +17077,31 @@ abstract class _$AwakenDatabase extends GeneratedDatabase {
       $GoalProgressEntriesTable(this);
   late final $FocusSessionsTable focusSessions = $FocusSessionsTable(this);
   late final $FocusTargetsTable focusTargets = $FocusTargetsTable(this);
+  late final $AcademicProfilesTable academicProfiles = $AcademicProfilesTable(
+    this,
+  );
+  late final $AcademicSemestersTable academicSemesters =
+      $AcademicSemestersTable(this);
+  late final $AcademicSubjectsTable academicSubjects = $AcademicSubjectsTable(
+    this,
+  );
+  late final $AcademicAttendanceTable academicAttendance =
+      $AcademicAttendanceTable(this);
+  late final $AcademicAttendanceBaselinesTable academicAttendanceBaselines =
+      $AcademicAttendanceBaselinesTable(this);
+  late final $AcademicTimetableTable academicTimetable =
+      $AcademicTimetableTable(this);
+  late final $AcademicAssignmentsTable academicAssignments =
+      $AcademicAssignmentsTable(this);
+  late final $AcademicExaminationsTable academicExaminations =
+      $AcademicExaminationsTable(this);
+  late final $AcademicSyllabusTopicsTable academicSyllabusTopics =
+      $AcademicSyllabusTopicsTable(this);
+  late final $AcademicGradesTable academicGrades = $AcademicGradesTable(this);
+  late final $AcademicStudySessionsTable academicStudySessions =
+      $AcademicStudySessionsTable(this);
+  late final $AcademicResourcesTable academicResources =
+      $AcademicResourcesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -9918,6 +17123,18 @@ abstract class _$AwakenDatabase extends GeneratedDatabase {
     goalProgressEntries,
     focusSessions,
     focusTargets,
+    academicProfiles,
+    academicSemesters,
+    academicSubjects,
+    academicAttendance,
+    academicAttendanceBaselines,
+    academicTimetable,
+    academicAssignments,
+    academicExaminations,
+    academicSyllabusTopics,
+    academicGrades,
+    academicStudySessions,
+    academicResources,
   ];
 }
 
@@ -15373,6 +22590,3820 @@ typedef $$FocusTargetsTableProcessedTableManager =
       FocusTarget,
       PrefetchHooks Function()
     >;
+typedef $$AcademicProfilesTableCreateCompanionBuilder =
+    AcademicProfilesCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String title,
+      required String program,
+      required String notes,
+      Value<int> rowid,
+    });
+typedef $$AcademicProfilesTableUpdateCompanionBuilder =
+    AcademicProfilesCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> title,
+      Value<String> program,
+      Value<String> notes,
+      Value<int> rowid,
+    });
+
+class $$AcademicProfilesTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicProfilesTable> {
+  $$AcademicProfilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get program => $composableBuilder(
+    column: $table.program,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicProfilesTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicProfilesTable> {
+  $$AcademicProfilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get program => $composableBuilder(
+    column: $table.program,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicProfilesTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicProfilesTable> {
+  $$AcademicProfilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get program =>
+      $composableBuilder(column: $table.program, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+}
+
+class $$AcademicProfilesTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicProfilesTable,
+          AcademicProfile,
+          $$AcademicProfilesTableFilterComposer,
+          $$AcademicProfilesTableOrderingComposer,
+          $$AcademicProfilesTableAnnotationComposer,
+          $$AcademicProfilesTableCreateCompanionBuilder,
+          $$AcademicProfilesTableUpdateCompanionBuilder,
+          (
+            AcademicProfile,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicProfilesTable,
+              AcademicProfile
+            >,
+          ),
+          AcademicProfile,
+          PrefetchHooks Function()
+        > {
+  $$AcademicProfilesTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicProfilesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicProfilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicProfilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AcademicProfilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> program = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicProfilesCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                title: title,
+                program: program,
+                notes: notes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String title,
+                required String program,
+                required String notes,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicProfilesCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                title: title,
+                program: program,
+                notes: notes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicProfilesTable, AcademicProfile>(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicProfilesTable,
+                    AcademicProfile
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicProfilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicProfilesTable,
+      AcademicProfile,
+      $$AcademicProfilesTableFilterComposer,
+      $$AcademicProfilesTableOrderingComposer,
+      $$AcademicProfilesTableAnnotationComposer,
+      $$AcademicProfilesTableCreateCompanionBuilder,
+      $$AcademicProfilesTableUpdateCompanionBuilder,
+      (
+        AcademicProfile,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicProfilesTable,
+          AcademicProfile
+        >,
+      ),
+      AcademicProfile,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicSemestersTableCreateCompanionBuilder =
+    AcademicSemestersCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String title,
+      required String profileId,
+      required String startDate,
+      required String endDate,
+      required String status,
+      Value<int> rowid,
+    });
+typedef $$AcademicSemestersTableUpdateCompanionBuilder =
+    AcademicSemestersCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> title,
+      Value<String> profileId,
+      Value<String> startDate,
+      Value<String> endDate,
+      Value<String> status,
+      Value<int> rowid,
+    });
+
+class $$AcademicSemestersTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicSemestersTable> {
+  $$AcademicSemestersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicSemestersTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicSemestersTable> {
+  $$AcademicSemestersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicSemestersTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicSemestersTable> {
+  $$AcademicSemestersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$AcademicSemestersTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicSemestersTable,
+          AcademicSemester,
+          $$AcademicSemestersTableFilterComposer,
+          $$AcademicSemestersTableOrderingComposer,
+          $$AcademicSemestersTableAnnotationComposer,
+          $$AcademicSemestersTableCreateCompanionBuilder,
+          $$AcademicSemestersTableUpdateCompanionBuilder,
+          (
+            AcademicSemester,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicSemestersTable,
+              AcademicSemester
+            >,
+          ),
+          AcademicSemester,
+          PrefetchHooks Function()
+        > {
+  $$AcademicSemestersTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicSemestersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicSemestersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicSemestersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AcademicSemestersTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> profileId = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
+                Value<String> endDate = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicSemestersCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                title: title,
+                profileId: profileId,
+                startDate: startDate,
+                endDate: endDate,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String title,
+                required String profileId,
+                required String startDate,
+                required String endDate,
+                required String status,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicSemestersCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                title: title,
+                profileId: profileId,
+                startDate: startDate,
+                endDate: endDate,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicSemestersTable, AcademicSemester>(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicSemestersTable,
+                    AcademicSemester
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicSemestersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicSemestersTable,
+      AcademicSemester,
+      $$AcademicSemestersTableFilterComposer,
+      $$AcademicSemestersTableOrderingComposer,
+      $$AcademicSemestersTableAnnotationComposer,
+      $$AcademicSemestersTableCreateCompanionBuilder,
+      $$AcademicSemestersTableUpdateCompanionBuilder,
+      (
+        AcademicSemester,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicSemestersTable,
+          AcademicSemester
+        >,
+      ),
+      AcademicSemester,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicSubjectsTableCreateCompanionBuilder =
+    AcademicSubjectsCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String title,
+      required String semesterId,
+      required String code,
+      required double credits,
+      required double target,
+      Value<int> rowid,
+    });
+typedef $$AcademicSubjectsTableUpdateCompanionBuilder =
+    AcademicSubjectsCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> title,
+      Value<String> semesterId,
+      Value<String> code,
+      Value<double> credits,
+      Value<double> target,
+      Value<int> rowid,
+    });
+
+class $$AcademicSubjectsTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicSubjectsTable> {
+  $$AcademicSubjectsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get semesterId => $composableBuilder(
+    column: $table.semesterId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get credits => $composableBuilder(
+    column: $table.credits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicSubjectsTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicSubjectsTable> {
+  $$AcademicSubjectsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get semesterId => $composableBuilder(
+    column: $table.semesterId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get credits => $composableBuilder(
+    column: $table.credits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicSubjectsTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicSubjectsTable> {
+  $$AcademicSubjectsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get semesterId => $composableBuilder(
+    column: $table.semesterId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<double> get credits =>
+      $composableBuilder(column: $table.credits, builder: (column) => column);
+
+  GeneratedColumn<double> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+}
+
+class $$AcademicSubjectsTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicSubjectsTable,
+          AcademicSubject,
+          $$AcademicSubjectsTableFilterComposer,
+          $$AcademicSubjectsTableOrderingComposer,
+          $$AcademicSubjectsTableAnnotationComposer,
+          $$AcademicSubjectsTableCreateCompanionBuilder,
+          $$AcademicSubjectsTableUpdateCompanionBuilder,
+          (
+            AcademicSubject,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicSubjectsTable,
+              AcademicSubject
+            >,
+          ),
+          AcademicSubject,
+          PrefetchHooks Function()
+        > {
+  $$AcademicSubjectsTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicSubjectsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicSubjectsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicSubjectsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AcademicSubjectsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> semesterId = const Value.absent(),
+                Value<String> code = const Value.absent(),
+                Value<double> credits = const Value.absent(),
+                Value<double> target = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicSubjectsCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                title: title,
+                semesterId: semesterId,
+                code: code,
+                credits: credits,
+                target: target,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String title,
+                required String semesterId,
+                required String code,
+                required double credits,
+                required double target,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicSubjectsCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                title: title,
+                semesterId: semesterId,
+                code: code,
+                credits: credits,
+                target: target,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicSubjectsTable, AcademicSubject>(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicSubjectsTable,
+                    AcademicSubject
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicSubjectsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicSubjectsTable,
+      AcademicSubject,
+      $$AcademicSubjectsTableFilterComposer,
+      $$AcademicSubjectsTableOrderingComposer,
+      $$AcademicSubjectsTableAnnotationComposer,
+      $$AcademicSubjectsTableCreateCompanionBuilder,
+      $$AcademicSubjectsTableUpdateCompanionBuilder,
+      (
+        AcademicSubject,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicSubjectsTable,
+          AcademicSubject
+        >,
+      ),
+      AcademicSubject,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicAttendanceTableCreateCompanionBuilder =
+    AcademicAttendanceCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String date,
+      required int held,
+      required int attended,
+      Value<int> rowid,
+    });
+typedef $$AcademicAttendanceTableUpdateCompanionBuilder =
+    AcademicAttendanceCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> date,
+      Value<int> held,
+      Value<int> attended,
+      Value<int> rowid,
+    });
+
+class $$AcademicAttendanceTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicAttendanceTable> {
+  $$AcademicAttendanceTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get held => $composableBuilder(
+    column: $table.held,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get attended => $composableBuilder(
+    column: $table.attended,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicAttendanceTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicAttendanceTable> {
+  $$AcademicAttendanceTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get held => $composableBuilder(
+    column: $table.held,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get attended => $composableBuilder(
+    column: $table.attended,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicAttendanceTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicAttendanceTable> {
+  $$AcademicAttendanceTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get held =>
+      $composableBuilder(column: $table.held, builder: (column) => column);
+
+  GeneratedColumn<int> get attended =>
+      $composableBuilder(column: $table.attended, builder: (column) => column);
+}
+
+class $$AcademicAttendanceTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicAttendanceTable,
+          AcademicAttendanceRecord,
+          $$AcademicAttendanceTableFilterComposer,
+          $$AcademicAttendanceTableOrderingComposer,
+          $$AcademicAttendanceTableAnnotationComposer,
+          $$AcademicAttendanceTableCreateCompanionBuilder,
+          $$AcademicAttendanceTableUpdateCompanionBuilder,
+          (
+            AcademicAttendanceRecord,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicAttendanceTable,
+              AcademicAttendanceRecord
+            >,
+          ),
+          AcademicAttendanceRecord,
+          PrefetchHooks Function()
+        > {
+  $$AcademicAttendanceTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicAttendanceTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicAttendanceTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicAttendanceTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AcademicAttendanceTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> held = const Value.absent(),
+                Value<int> attended = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicAttendanceCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                date: date,
+                held: held,
+                attended: attended,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String date,
+                required int held,
+                required int attended,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicAttendanceCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                date: date,
+                held: held,
+                attended: attended,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AcademicAttendanceTable,
+                    AcademicAttendanceRecord
+                  >(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicAttendanceTable,
+                    AcademicAttendanceRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicAttendanceTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicAttendanceTable,
+      AcademicAttendanceRecord,
+      $$AcademicAttendanceTableFilterComposer,
+      $$AcademicAttendanceTableOrderingComposer,
+      $$AcademicAttendanceTableAnnotationComposer,
+      $$AcademicAttendanceTableCreateCompanionBuilder,
+      $$AcademicAttendanceTableUpdateCompanionBuilder,
+      (
+        AcademicAttendanceRecord,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicAttendanceTable,
+          AcademicAttendanceRecord
+        >,
+      ),
+      AcademicAttendanceRecord,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicAttendanceBaselinesTableCreateCompanionBuilder =
+    AcademicAttendanceBaselinesCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String date,
+      required int held,
+      required int attended,
+      Value<int> rowid,
+    });
+typedef $$AcademicAttendanceBaselinesTableUpdateCompanionBuilder =
+    AcademicAttendanceBaselinesCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> date,
+      Value<int> held,
+      Value<int> attended,
+      Value<int> rowid,
+    });
+
+class $$AcademicAttendanceBaselinesTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicAttendanceBaselinesTable> {
+  $$AcademicAttendanceBaselinesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get held => $composableBuilder(
+    column: $table.held,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get attended => $composableBuilder(
+    column: $table.attended,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicAttendanceBaselinesTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicAttendanceBaselinesTable> {
+  $$AcademicAttendanceBaselinesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get held => $composableBuilder(
+    column: $table.held,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get attended => $composableBuilder(
+    column: $table.attended,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicAttendanceBaselinesTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicAttendanceBaselinesTable> {
+  $$AcademicAttendanceBaselinesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get held =>
+      $composableBuilder(column: $table.held, builder: (column) => column);
+
+  GeneratedColumn<int> get attended =>
+      $composableBuilder(column: $table.attended, builder: (column) => column);
+}
+
+class $$AcademicAttendanceBaselinesTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicAttendanceBaselinesTable,
+          AcademicAttendanceBaseline,
+          $$AcademicAttendanceBaselinesTableFilterComposer,
+          $$AcademicAttendanceBaselinesTableOrderingComposer,
+          $$AcademicAttendanceBaselinesTableAnnotationComposer,
+          $$AcademicAttendanceBaselinesTableCreateCompanionBuilder,
+          $$AcademicAttendanceBaselinesTableUpdateCompanionBuilder,
+          (
+            AcademicAttendanceBaseline,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicAttendanceBaselinesTable,
+              AcademicAttendanceBaseline
+            >,
+          ),
+          AcademicAttendanceBaseline,
+          PrefetchHooks Function()
+        > {
+  $$AcademicAttendanceBaselinesTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicAttendanceBaselinesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicAttendanceBaselinesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AcademicAttendanceBaselinesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AcademicAttendanceBaselinesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> held = const Value.absent(),
+                Value<int> attended = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicAttendanceBaselinesCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                date: date,
+                held: held,
+                attended: attended,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String date,
+                required int held,
+                required int attended,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicAttendanceBaselinesCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                date: date,
+                held: held,
+                attended: attended,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AcademicAttendanceBaselinesTable,
+                    AcademicAttendanceBaseline
+                  >(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicAttendanceBaselinesTable,
+                    AcademicAttendanceBaseline
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicAttendanceBaselinesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicAttendanceBaselinesTable,
+      AcademicAttendanceBaseline,
+      $$AcademicAttendanceBaselinesTableFilterComposer,
+      $$AcademicAttendanceBaselinesTableOrderingComposer,
+      $$AcademicAttendanceBaselinesTableAnnotationComposer,
+      $$AcademicAttendanceBaselinesTableCreateCompanionBuilder,
+      $$AcademicAttendanceBaselinesTableUpdateCompanionBuilder,
+      (
+        AcademicAttendanceBaseline,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicAttendanceBaselinesTable,
+          AcademicAttendanceBaseline
+        >,
+      ),
+      AcademicAttendanceBaseline,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicTimetableTableCreateCompanionBuilder =
+    AcademicTimetableCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required int weekday,
+      required String start,
+      required String end,
+      required String room,
+      Value<int> rowid,
+    });
+typedef $$AcademicTimetableTableUpdateCompanionBuilder =
+    AcademicTimetableCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<int> weekday,
+      Value<String> start,
+      Value<String> end,
+      Value<String> room,
+      Value<int> rowid,
+    });
+
+class $$AcademicTimetableTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicTimetableTable> {
+  $$AcademicTimetableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekday => $composableBuilder(
+    column: $table.weekday,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get start => $composableBuilder(
+    column: $table.start,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get end => $composableBuilder(
+    column: $table.end,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get room => $composableBuilder(
+    column: $table.room,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicTimetableTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicTimetableTable> {
+  $$AcademicTimetableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weekday => $composableBuilder(
+    column: $table.weekday,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get start => $composableBuilder(
+    column: $table.start,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get end => $composableBuilder(
+    column: $table.end,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get room => $composableBuilder(
+    column: $table.room,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicTimetableTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicTimetableTable> {
+  $$AcademicTimetableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<int> get weekday =>
+      $composableBuilder(column: $table.weekday, builder: (column) => column);
+
+  GeneratedColumn<String> get start =>
+      $composableBuilder(column: $table.start, builder: (column) => column);
+
+  GeneratedColumn<String> get end =>
+      $composableBuilder(column: $table.end, builder: (column) => column);
+
+  GeneratedColumn<String> get room =>
+      $composableBuilder(column: $table.room, builder: (column) => column);
+}
+
+class $$AcademicTimetableTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicTimetableTable,
+          AcademicTimetableRecord,
+          $$AcademicTimetableTableFilterComposer,
+          $$AcademicTimetableTableOrderingComposer,
+          $$AcademicTimetableTableAnnotationComposer,
+          $$AcademicTimetableTableCreateCompanionBuilder,
+          $$AcademicTimetableTableUpdateCompanionBuilder,
+          (
+            AcademicTimetableRecord,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicTimetableTable,
+              AcademicTimetableRecord
+            >,
+          ),
+          AcademicTimetableRecord,
+          PrefetchHooks Function()
+        > {
+  $$AcademicTimetableTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicTimetableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicTimetableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicTimetableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AcademicTimetableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<int> weekday = const Value.absent(),
+                Value<String> start = const Value.absent(),
+                Value<String> end = const Value.absent(),
+                Value<String> room = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicTimetableCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                weekday: weekday,
+                start: start,
+                end: end,
+                room: room,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required int weekday,
+                required String start,
+                required String end,
+                required String room,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicTimetableCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                weekday: weekday,
+                start: start,
+                end: end,
+                room: room,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicTimetableTable, AcademicTimetableRecord>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicTimetableTable,
+                    AcademicTimetableRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicTimetableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicTimetableTable,
+      AcademicTimetableRecord,
+      $$AcademicTimetableTableFilterComposer,
+      $$AcademicTimetableTableOrderingComposer,
+      $$AcademicTimetableTableAnnotationComposer,
+      $$AcademicTimetableTableCreateCompanionBuilder,
+      $$AcademicTimetableTableUpdateCompanionBuilder,
+      (
+        AcademicTimetableRecord,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicTimetableTable,
+          AcademicTimetableRecord
+        >,
+      ),
+      AcademicTimetableRecord,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicAssignmentsTableCreateCompanionBuilder =
+    AcademicAssignmentsCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String title,
+      required String date,
+      required String status,
+      required String notes,
+      Value<int> rowid,
+    });
+typedef $$AcademicAssignmentsTableUpdateCompanionBuilder =
+    AcademicAssignmentsCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> title,
+      Value<String> date,
+      Value<String> status,
+      Value<String> notes,
+      Value<int> rowid,
+    });
+
+class $$AcademicAssignmentsTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicAssignmentsTable> {
+  $$AcademicAssignmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicAssignmentsTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicAssignmentsTable> {
+  $$AcademicAssignmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicAssignmentsTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicAssignmentsTable> {
+  $$AcademicAssignmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+}
+
+class $$AcademicAssignmentsTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicAssignmentsTable,
+          AcademicAssignment,
+          $$AcademicAssignmentsTableFilterComposer,
+          $$AcademicAssignmentsTableOrderingComposer,
+          $$AcademicAssignmentsTableAnnotationComposer,
+          $$AcademicAssignmentsTableCreateCompanionBuilder,
+          $$AcademicAssignmentsTableUpdateCompanionBuilder,
+          (
+            AcademicAssignment,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicAssignmentsTable,
+              AcademicAssignment
+            >,
+          ),
+          AcademicAssignment,
+          PrefetchHooks Function()
+        > {
+  $$AcademicAssignmentsTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicAssignmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicAssignmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicAssignmentsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AcademicAssignmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicAssignmentsCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                date: date,
+                status: status,
+                notes: notes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String title,
+                required String date,
+                required String status,
+                required String notes,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicAssignmentsCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                date: date,
+                status: status,
+                notes: notes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicAssignmentsTable, AcademicAssignment>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicAssignmentsTable,
+                    AcademicAssignment
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicAssignmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicAssignmentsTable,
+      AcademicAssignment,
+      $$AcademicAssignmentsTableFilterComposer,
+      $$AcademicAssignmentsTableOrderingComposer,
+      $$AcademicAssignmentsTableAnnotationComposer,
+      $$AcademicAssignmentsTableCreateCompanionBuilder,
+      $$AcademicAssignmentsTableUpdateCompanionBuilder,
+      (
+        AcademicAssignment,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicAssignmentsTable,
+          AcademicAssignment
+        >,
+      ),
+      AcademicAssignment,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicExaminationsTableCreateCompanionBuilder =
+    AcademicExaminationsCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String title,
+      required String date,
+      required String start,
+      required String room,
+      required String notes,
+      Value<int> rowid,
+    });
+typedef $$AcademicExaminationsTableUpdateCompanionBuilder =
+    AcademicExaminationsCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> title,
+      Value<String> date,
+      Value<String> start,
+      Value<String> room,
+      Value<String> notes,
+      Value<int> rowid,
+    });
+
+class $$AcademicExaminationsTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicExaminationsTable> {
+  $$AcademicExaminationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get start => $composableBuilder(
+    column: $table.start,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get room => $composableBuilder(
+    column: $table.room,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicExaminationsTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicExaminationsTable> {
+  $$AcademicExaminationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get start => $composableBuilder(
+    column: $table.start,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get room => $composableBuilder(
+    column: $table.room,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicExaminationsTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicExaminationsTable> {
+  $$AcademicExaminationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get start =>
+      $composableBuilder(column: $table.start, builder: (column) => column);
+
+  GeneratedColumn<String> get room =>
+      $composableBuilder(column: $table.room, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+}
+
+class $$AcademicExaminationsTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicExaminationsTable,
+          AcademicExamination,
+          $$AcademicExaminationsTableFilterComposer,
+          $$AcademicExaminationsTableOrderingComposer,
+          $$AcademicExaminationsTableAnnotationComposer,
+          $$AcademicExaminationsTableCreateCompanionBuilder,
+          $$AcademicExaminationsTableUpdateCompanionBuilder,
+          (
+            AcademicExamination,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicExaminationsTable,
+              AcademicExamination
+            >,
+          ),
+          AcademicExamination,
+          PrefetchHooks Function()
+        > {
+  $$AcademicExaminationsTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicExaminationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicExaminationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicExaminationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AcademicExaminationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<String> start = const Value.absent(),
+                Value<String> room = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicExaminationsCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                date: date,
+                start: start,
+                room: room,
+                notes: notes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String title,
+                required String date,
+                required String start,
+                required String room,
+                required String notes,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicExaminationsCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                date: date,
+                start: start,
+                room: room,
+                notes: notes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicExaminationsTable, AcademicExamination>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicExaminationsTable,
+                    AcademicExamination
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicExaminationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicExaminationsTable,
+      AcademicExamination,
+      $$AcademicExaminationsTableFilterComposer,
+      $$AcademicExaminationsTableOrderingComposer,
+      $$AcademicExaminationsTableAnnotationComposer,
+      $$AcademicExaminationsTableCreateCompanionBuilder,
+      $$AcademicExaminationsTableUpdateCompanionBuilder,
+      (
+        AcademicExamination,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicExaminationsTable,
+          AcademicExamination
+        >,
+      ),
+      AcademicExamination,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicSyllabusTopicsTableCreateCompanionBuilder =
+    AcademicSyllabusTopicsCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String title,
+      required String status,
+      required String notes,
+      Value<int> rowid,
+    });
+typedef $$AcademicSyllabusTopicsTableUpdateCompanionBuilder =
+    AcademicSyllabusTopicsCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> title,
+      Value<String> status,
+      Value<String> notes,
+      Value<int> rowid,
+    });
+
+class $$AcademicSyllabusTopicsTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicSyllabusTopicsTable> {
+  $$AcademicSyllabusTopicsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicSyllabusTopicsTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicSyllabusTopicsTable> {
+  $$AcademicSyllabusTopicsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicSyllabusTopicsTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicSyllabusTopicsTable> {
+  $$AcademicSyllabusTopicsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+}
+
+class $$AcademicSyllabusTopicsTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicSyllabusTopicsTable,
+          AcademicSyllabusTopic,
+          $$AcademicSyllabusTopicsTableFilterComposer,
+          $$AcademicSyllabusTopicsTableOrderingComposer,
+          $$AcademicSyllabusTopicsTableAnnotationComposer,
+          $$AcademicSyllabusTopicsTableCreateCompanionBuilder,
+          $$AcademicSyllabusTopicsTableUpdateCompanionBuilder,
+          (
+            AcademicSyllabusTopic,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicSyllabusTopicsTable,
+              AcademicSyllabusTopic
+            >,
+          ),
+          AcademicSyllabusTopic,
+          PrefetchHooks Function()
+        > {
+  $$AcademicSyllabusTopicsTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicSyllabusTopicsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicSyllabusTopicsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AcademicSyllabusTopicsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AcademicSyllabusTopicsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicSyllabusTopicsCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                status: status,
+                notes: notes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String title,
+                required String status,
+                required String notes,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicSyllabusTopicsCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                status: status,
+                notes: notes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AcademicSyllabusTopicsTable,
+                    AcademicSyllabusTopic
+                  >(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicSyllabusTopicsTable,
+                    AcademicSyllabusTopic
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicSyllabusTopicsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicSyllabusTopicsTable,
+      AcademicSyllabusTopic,
+      $$AcademicSyllabusTopicsTableFilterComposer,
+      $$AcademicSyllabusTopicsTableOrderingComposer,
+      $$AcademicSyllabusTopicsTableAnnotationComposer,
+      $$AcademicSyllabusTopicsTableCreateCompanionBuilder,
+      $$AcademicSyllabusTopicsTableUpdateCompanionBuilder,
+      (
+        AcademicSyllabusTopic,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicSyllabusTopicsTable,
+          AcademicSyllabusTopic
+        >,
+      ),
+      AcademicSyllabusTopic,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicGradesTableCreateCompanionBuilder =
+    AcademicGradesCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String title,
+      required double earned,
+      required double maximum,
+      required double gradePoint,
+      required String kind,
+      Value<int> rowid,
+    });
+typedef $$AcademicGradesTableUpdateCompanionBuilder =
+    AcademicGradesCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> title,
+      Value<double> earned,
+      Value<double> maximum,
+      Value<double> gradePoint,
+      Value<String> kind,
+      Value<int> rowid,
+    });
+
+class $$AcademicGradesTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicGradesTable> {
+  $$AcademicGradesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get earned => $composableBuilder(
+    column: $table.earned,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get maximum => $composableBuilder(
+    column: $table.maximum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get gradePoint => $composableBuilder(
+    column: $table.gradePoint,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicGradesTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicGradesTable> {
+  $$AcademicGradesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get earned => $composableBuilder(
+    column: $table.earned,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get maximum => $composableBuilder(
+    column: $table.maximum,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get gradePoint => $composableBuilder(
+    column: $table.gradePoint,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicGradesTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicGradesTable> {
+  $$AcademicGradesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<double> get earned =>
+      $composableBuilder(column: $table.earned, builder: (column) => column);
+
+  GeneratedColumn<double> get maximum =>
+      $composableBuilder(column: $table.maximum, builder: (column) => column);
+
+  GeneratedColumn<double> get gradePoint => $composableBuilder(
+    column: $table.gradePoint,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+}
+
+class $$AcademicGradesTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicGradesTable,
+          AcademicGrade,
+          $$AcademicGradesTableFilterComposer,
+          $$AcademicGradesTableOrderingComposer,
+          $$AcademicGradesTableAnnotationComposer,
+          $$AcademicGradesTableCreateCompanionBuilder,
+          $$AcademicGradesTableUpdateCompanionBuilder,
+          (
+            AcademicGrade,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicGradesTable,
+              AcademicGrade
+            >,
+          ),
+          AcademicGrade,
+          PrefetchHooks Function()
+        > {
+  $$AcademicGradesTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicGradesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicGradesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicGradesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AcademicGradesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<double> earned = const Value.absent(),
+                Value<double> maximum = const Value.absent(),
+                Value<double> gradePoint = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicGradesCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                earned: earned,
+                maximum: maximum,
+                gradePoint: gradePoint,
+                kind: kind,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String title,
+                required double earned,
+                required double maximum,
+                required double gradePoint,
+                required String kind,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicGradesCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                earned: earned,
+                maximum: maximum,
+                gradePoint: gradePoint,
+                kind: kind,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicGradesTable, AcademicGrade>(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicGradesTable,
+                    AcademicGrade
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicGradesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicGradesTable,
+      AcademicGrade,
+      $$AcademicGradesTableFilterComposer,
+      $$AcademicGradesTableOrderingComposer,
+      $$AcademicGradesTableAnnotationComposer,
+      $$AcademicGradesTableCreateCompanionBuilder,
+      $$AcademicGradesTableUpdateCompanionBuilder,
+      (
+        AcademicGrade,
+        BaseReferences<_$AwakenDatabase, $AcademicGradesTable, AcademicGrade>,
+      ),
+      AcademicGrade,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicStudySessionsTableCreateCompanionBuilder =
+    AcademicStudySessionsCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String date,
+      required int minutes,
+      required String notes,
+      Value<int> rowid,
+    });
+typedef $$AcademicStudySessionsTableUpdateCompanionBuilder =
+    AcademicStudySessionsCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> date,
+      Value<int> minutes,
+      Value<String> notes,
+      Value<int> rowid,
+    });
+
+class $$AcademicStudySessionsTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicStudySessionsTable> {
+  $$AcademicStudySessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minutes => $composableBuilder(
+    column: $table.minutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicStudySessionsTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicStudySessionsTable> {
+  $$AcademicStudySessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minutes => $composableBuilder(
+    column: $table.minutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicStudySessionsTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicStudySessionsTable> {
+  $$AcademicStudySessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get minutes =>
+      $composableBuilder(column: $table.minutes, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+}
+
+class $$AcademicStudySessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicStudySessionsTable,
+          AcademicStudySession,
+          $$AcademicStudySessionsTableFilterComposer,
+          $$AcademicStudySessionsTableOrderingComposer,
+          $$AcademicStudySessionsTableAnnotationComposer,
+          $$AcademicStudySessionsTableCreateCompanionBuilder,
+          $$AcademicStudySessionsTableUpdateCompanionBuilder,
+          (
+            AcademicStudySession,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicStudySessionsTable,
+              AcademicStudySession
+            >,
+          ),
+          AcademicStudySession,
+          PrefetchHooks Function()
+        > {
+  $$AcademicStudySessionsTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicStudySessionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicStudySessionsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AcademicStudySessionsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AcademicStudySessionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> minutes = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicStudySessionsCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                date: date,
+                minutes: minutes,
+                notes: notes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String date,
+                required int minutes,
+                required String notes,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicStudySessionsCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                date: date,
+                minutes: minutes,
+                notes: notes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AcademicStudySessionsTable,
+                    AcademicStudySession
+                  >(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicStudySessionsTable,
+                    AcademicStudySession
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicStudySessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicStudySessionsTable,
+      AcademicStudySession,
+      $$AcademicStudySessionsTableFilterComposer,
+      $$AcademicStudySessionsTableOrderingComposer,
+      $$AcademicStudySessionsTableAnnotationComposer,
+      $$AcademicStudySessionsTableCreateCompanionBuilder,
+      $$AcademicStudySessionsTableUpdateCompanionBuilder,
+      (
+        AcademicStudySession,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicStudySessionsTable,
+          AcademicStudySession
+        >,
+      ),
+      AcademicStudySession,
+      PrefetchHooks Function()
+    >;
+typedef $$AcademicResourcesTableCreateCompanionBuilder =
+    AcademicResourcesCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String subjectId,
+      required String title,
+      required String link,
+      required String notes,
+      Value<int> rowid,
+    });
+typedef $$AcademicResourcesTableUpdateCompanionBuilder =
+    AcademicResourcesCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> subjectId,
+      Value<String> title,
+      Value<String> link,
+      Value<String> notes,
+      Value<int> rowid,
+    });
+
+class $$AcademicResourcesTableFilterComposer
+    extends Composer<_$AwakenDatabase, $AcademicResourcesTable> {
+  $$AcademicResourcesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AcademicResourcesTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $AcademicResourcesTable> {
+  $$AcademicResourcesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AcademicResourcesTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $AcademicResourcesTable> {
+  $$AcademicResourcesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get link =>
+      $composableBuilder(column: $table.link, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+}
+
+class $$AcademicResourcesTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $AcademicResourcesTable,
+          AcademicResource,
+          $$AcademicResourcesTableFilterComposer,
+          $$AcademicResourcesTableOrderingComposer,
+          $$AcademicResourcesTableAnnotationComposer,
+          $$AcademicResourcesTableCreateCompanionBuilder,
+          $$AcademicResourcesTableUpdateCompanionBuilder,
+          (
+            AcademicResource,
+            BaseReferences<
+              _$AwakenDatabase,
+              $AcademicResourcesTable,
+              AcademicResource
+            >,
+          ),
+          AcademicResource,
+          PrefetchHooks Function()
+        > {
+  $$AcademicResourcesTableTableManager(
+    _$AwakenDatabase db,
+    $AcademicResourcesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AcademicResourcesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AcademicResourcesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AcademicResourcesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> subjectId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> link = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicResourcesCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                link: link,
+                notes: notes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String subjectId,
+                required String title,
+                required String link,
+                required String notes,
+                Value<int> rowid = const Value.absent(),
+              }) => AcademicResourcesCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                subjectId: subjectId,
+                title: title,
+                link: link,
+                notes: notes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AcademicResourcesTable, AcademicResource>(table),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $AcademicResourcesTable,
+                    AcademicResource
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AcademicResourcesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $AcademicResourcesTable,
+      AcademicResource,
+      $$AcademicResourcesTableFilterComposer,
+      $$AcademicResourcesTableOrderingComposer,
+      $$AcademicResourcesTableAnnotationComposer,
+      $$AcademicResourcesTableCreateCompanionBuilder,
+      $$AcademicResourcesTableUpdateCompanionBuilder,
+      (
+        AcademicResource,
+        BaseReferences<
+          _$AwakenDatabase,
+          $AcademicResourcesTable,
+          AcademicResource
+        >,
+      ),
+      AcademicResource,
+      PrefetchHooks Function()
+    >;
 
 class $AwakenDatabaseManager {
   final _$AwakenDatabase _db;
@@ -15409,4 +26440,35 @@ class $AwakenDatabaseManager {
       $$FocusSessionsTableTableManager(_db, _db.focusSessions);
   $$FocusTargetsTableTableManager get focusTargets =>
       $$FocusTargetsTableTableManager(_db, _db.focusTargets);
+  $$AcademicProfilesTableTableManager get academicProfiles =>
+      $$AcademicProfilesTableTableManager(_db, _db.academicProfiles);
+  $$AcademicSemestersTableTableManager get academicSemesters =>
+      $$AcademicSemestersTableTableManager(_db, _db.academicSemesters);
+  $$AcademicSubjectsTableTableManager get academicSubjects =>
+      $$AcademicSubjectsTableTableManager(_db, _db.academicSubjects);
+  $$AcademicAttendanceTableTableManager get academicAttendance =>
+      $$AcademicAttendanceTableTableManager(_db, _db.academicAttendance);
+  $$AcademicAttendanceBaselinesTableTableManager
+  get academicAttendanceBaselines =>
+      $$AcademicAttendanceBaselinesTableTableManager(
+        _db,
+        _db.academicAttendanceBaselines,
+      );
+  $$AcademicTimetableTableTableManager get academicTimetable =>
+      $$AcademicTimetableTableTableManager(_db, _db.academicTimetable);
+  $$AcademicAssignmentsTableTableManager get academicAssignments =>
+      $$AcademicAssignmentsTableTableManager(_db, _db.academicAssignments);
+  $$AcademicExaminationsTableTableManager get academicExaminations =>
+      $$AcademicExaminationsTableTableManager(_db, _db.academicExaminations);
+  $$AcademicSyllabusTopicsTableTableManager get academicSyllabusTopics =>
+      $$AcademicSyllabusTopicsTableTableManager(
+        _db,
+        _db.academicSyllabusTopics,
+      );
+  $$AcademicGradesTableTableManager get academicGrades =>
+      $$AcademicGradesTableTableManager(_db, _db.academicGrades);
+  $$AcademicStudySessionsTableTableManager get academicStudySessions =>
+      $$AcademicStudySessionsTableTableManager(_db, _db.academicStudySessions);
+  $$AcademicResourcesTableTableManager get academicResources =>
+      $$AcademicResourcesTableTableManager(_db, _db.academicResources);
 }
