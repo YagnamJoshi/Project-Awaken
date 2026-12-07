@@ -17,3 +17,10 @@
 ## 0.6.0 - Academics core
 
 - Added academic records, schema 4 and journal projections. See docs/STAGE_06.md for limitations.
+
+## 0.7.0 - Professional management
+
+- Added Career, Projects and Research Spaces.
+- Added professional records and schema 5.
+- Added journal projections and validation tests.
+- See docs/STAGE_07.md for limitations.

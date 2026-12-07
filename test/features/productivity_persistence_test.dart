@@ -41,7 +41,7 @@ void main() {
   }
 
   test('Schema version is 3', () {
-    expect(database.schemaVersion, 4);
+    expect(database.schemaVersion, 5);
   });
 
   test('Journal projects a habit into its table', () async {

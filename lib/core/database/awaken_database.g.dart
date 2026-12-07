@@ -17051,6 +17051,806 @@ class AcademicResourcesCompanion extends UpdateCompanion<AcademicResource> {
   }
 }
 
+class $ProfessionalEntriesTable extends ProfessionalEntries
+    with TableInfo<$ProfessionalEntriesTable, ProfessionalEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProfessionalEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionIdMeta = const VerificationMeta(
+    'revisionId',
+  );
+  @override
+  late final GeneratedColumn<String> revisionId = GeneratedColumn<String>(
+    'revision_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _moduleMeta = const VerificationMeta('module');
+  @override
+  late final GeneratedColumn<String> module = GeneratedColumn<String>(
+    'module',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _linkMeta = const VerificationMeta('link');
+  @override
+  late final GeneratedColumn<String> link = GeneratedColumn<String>(
+    'link',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minutesMeta = const VerificationMeta(
+    'minutes',
+  );
+  @override
+  late final GeneratedColumn<int> minutes = GeneratedColumn<int>(
+    'minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    module,
+    kind,
+    title,
+    status,
+    date,
+    category,
+    link,
+    notes,
+    minutes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'professional_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProfessionalEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('revision_id')) {
+      context.handle(
+        _revisionIdMeta,
+        revisionId.isAcceptableOrUnknown(data['revision_id']!, _revisionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionIdMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('module')) {
+      context.handle(
+        _moduleMeta,
+        module.isAcceptableOrUnknown(data['module']!, _moduleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_moduleMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('link')) {
+      context.handle(
+        _linkMeta,
+        link.isAcceptableOrUnknown(data['link']!, _linkMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_linkMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    if (data.containsKey('minutes')) {
+      context.handle(
+        _minutesMeta,
+        minutes.isAcceptableOrUnknown(data['minutes']!, _minutesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_minutesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProfessionalEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProfessionalEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      revisionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision_id'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      module: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}module'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      link: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}link'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      minutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}minutes'],
+      )!,
+    );
+  }
+
+  @override
+  $ProfessionalEntriesTable createAlias(String alias) {
+    return $ProfessionalEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class ProfessionalEntry extends DataClass
+    implements Insertable<ProfessionalEntry> {
+  final String id;
+  final String revisionId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final bool deleted;
+  final String module;
+  final String kind;
+  final String title;
+  final String status;
+  final String date;
+  final String category;
+  final String link;
+  final String notes;
+  final int minutes;
+  const ProfessionalEntry({
+    required this.id,
+    required this.revisionId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.deleted,
+    required this.module,
+    required this.kind,
+    required this.title,
+    required this.status,
+    required this.date,
+    required this.category,
+    required this.link,
+    required this.notes,
+    required this.minutes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['revision_id'] = Variable<String>(revisionId);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['deleted'] = Variable<bool>(deleted);
+    map['module'] = Variable<String>(module);
+    map['kind'] = Variable<String>(kind);
+    map['title'] = Variable<String>(title);
+    map['status'] = Variable<String>(status);
+    map['date'] = Variable<String>(date);
+    map['category'] = Variable<String>(category);
+    map['link'] = Variable<String>(link);
+    map['notes'] = Variable<String>(notes);
+    map['minutes'] = Variable<int>(minutes);
+    return map;
+  }
+
+  ProfessionalEntriesCompanion toCompanion(bool nullToAbsent) {
+    return ProfessionalEntriesCompanion(
+      id: Value(id),
+      revisionId: Value(revisionId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      deleted: Value(deleted),
+      module: Value(module),
+      kind: Value(kind),
+      title: Value(title),
+      status: Value(status),
+      date: Value(date),
+      category: Value(category),
+      link: Value(link),
+      notes: Value(notes),
+      minutes: Value(minutes),
+    );
+  }
+
+  factory ProfessionalEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProfessionalEntry(
+      id: serializer.fromJson<String>(json['id']),
+      revisionId: serializer.fromJson<String>(json['revisionId']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      module: serializer.fromJson<String>(json['module']),
+      kind: serializer.fromJson<String>(json['kind']),
+      title: serializer.fromJson<String>(json['title']),
+      status: serializer.fromJson<String>(json['status']),
+      date: serializer.fromJson<String>(json['date']),
+      category: serializer.fromJson<String>(json['category']),
+      link: serializer.fromJson<String>(json['link']),
+      notes: serializer.fromJson<String>(json['notes']),
+      minutes: serializer.fromJson<int>(json['minutes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'revisionId': serializer.toJson<String>(revisionId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'deleted': serializer.toJson<bool>(deleted),
+      'module': serializer.toJson<String>(module),
+      'kind': serializer.toJson<String>(kind),
+      'title': serializer.toJson<String>(title),
+      'status': serializer.toJson<String>(status),
+      'date': serializer.toJson<String>(date),
+      'category': serializer.toJson<String>(category),
+      'link': serializer.toJson<String>(link),
+      'notes': serializer.toJson<String>(notes),
+      'minutes': serializer.toJson<int>(minutes),
+    };
+  }
+
+  ProfessionalEntry copyWith({
+    String? id,
+    String? revisionId,
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    bool? deleted,
+    String? module,
+    String? kind,
+    String? title,
+    String? status,
+    String? date,
+    String? category,
+    String? link,
+    String? notes,
+    int? minutes,
+  }) => ProfessionalEntry(
+    id: id ?? this.id,
+    revisionId: revisionId ?? this.revisionId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    deleted: deleted ?? this.deleted,
+    module: module ?? this.module,
+    kind: kind ?? this.kind,
+    title: title ?? this.title,
+    status: status ?? this.status,
+    date: date ?? this.date,
+    category: category ?? this.category,
+    link: link ?? this.link,
+    notes: notes ?? this.notes,
+    minutes: minutes ?? this.minutes,
+  );
+  ProfessionalEntry copyWithCompanion(ProfessionalEntriesCompanion data) {
+    return ProfessionalEntry(
+      id: data.id.present ? data.id.value : this.id,
+      revisionId: data.revisionId.present
+          ? data.revisionId.value
+          : this.revisionId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      module: data.module.present ? data.module.value : this.module,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      title: data.title.present ? data.title.value : this.title,
+      status: data.status.present ? data.status.value : this.status,
+      date: data.date.present ? data.date.value : this.date,
+      category: data.category.present ? data.category.value : this.category,
+      link: data.link.present ? data.link.value : this.link,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      minutes: data.minutes.present ? data.minutes.value : this.minutes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProfessionalEntry(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('module: $module, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('status: $status, ')
+          ..write('date: $date, ')
+          ..write('category: $category, ')
+          ..write('link: $link, ')
+          ..write('notes: $notes, ')
+          ..write('minutes: $minutes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    revisionId,
+    createdAtUtc,
+    updatedAtUtc,
+    deleted,
+    module,
+    kind,
+    title,
+    status,
+    date,
+    category,
+    link,
+    notes,
+    minutes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProfessionalEntry &&
+          other.id == this.id &&
+          other.revisionId == this.revisionId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.deleted == this.deleted &&
+          other.module == this.module &&
+          other.kind == this.kind &&
+          other.title == this.title &&
+          other.status == this.status &&
+          other.date == this.date &&
+          other.category == this.category &&
+          other.link == this.link &&
+          other.notes == this.notes &&
+          other.minutes == this.minutes);
+}
+
+class ProfessionalEntriesCompanion extends UpdateCompanion<ProfessionalEntry> {
+  final Value<String> id;
+  final Value<String> revisionId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<bool> deleted;
+  final Value<String> module;
+  final Value<String> kind;
+  final Value<String> title;
+  final Value<String> status;
+  final Value<String> date;
+  final Value<String> category;
+  final Value<String> link;
+  final Value<String> notes;
+  final Value<int> minutes;
+  final Value<int> rowid;
+  const ProfessionalEntriesCompanion({
+    this.id = const Value.absent(),
+    this.revisionId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.module = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.title = const Value.absent(),
+    this.status = const Value.absent(),
+    this.date = const Value.absent(),
+    this.category = const Value.absent(),
+    this.link = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.minutes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProfessionalEntriesCompanion.insert({
+    required String id,
+    required String revisionId,
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    this.deleted = const Value.absent(),
+    required String module,
+    required String kind,
+    required String title,
+    required String status,
+    required String date,
+    required String category,
+    required String link,
+    required String notes,
+    required int minutes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       revisionId = Value(revisionId),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       module = Value(module),
+       kind = Value(kind),
+       title = Value(title),
+       status = Value(status),
+       date = Value(date),
+       category = Value(category),
+       link = Value(link),
+       notes = Value(notes),
+       minutes = Value(minutes);
+  static Insertable<ProfessionalEntry> custom({
+    Expression<String>? id,
+    Expression<String>? revisionId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<bool>? deleted,
+    Expression<String>? module,
+    Expression<String>? kind,
+    Expression<String>? title,
+    Expression<String>? status,
+    Expression<String>? date,
+    Expression<String>? category,
+    Expression<String>? link,
+    Expression<String>? notes,
+    Expression<int>? minutes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (revisionId != null) 'revision_id': revisionId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (deleted != null) 'deleted': deleted,
+      if (module != null) 'module': module,
+      if (kind != null) 'kind': kind,
+      if (title != null) 'title': title,
+      if (status != null) 'status': status,
+      if (date != null) 'date': date,
+      if (category != null) 'category': category,
+      if (link != null) 'link': link,
+      if (notes != null) 'notes': notes,
+      if (minutes != null) 'minutes': minutes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProfessionalEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? revisionId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<bool>? deleted,
+    Value<String>? module,
+    Value<String>? kind,
+    Value<String>? title,
+    Value<String>? status,
+    Value<String>? date,
+    Value<String>? category,
+    Value<String>? link,
+    Value<String>? notes,
+    Value<int>? minutes,
+    Value<int>? rowid,
+  }) {
+    return ProfessionalEntriesCompanion(
+      id: id ?? this.id,
+      revisionId: revisionId ?? this.revisionId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      deleted: deleted ?? this.deleted,
+      module: module ?? this.module,
+      kind: kind ?? this.kind,
+      title: title ?? this.title,
+      status: status ?? this.status,
+      date: date ?? this.date,
+      category: category ?? this.category,
+      link: link ?? this.link,
+      notes: notes ?? this.notes,
+      minutes: minutes ?? this.minutes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (revisionId.present) {
+      map['revision_id'] = Variable<String>(revisionId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (module.present) {
+      map['module'] = Variable<String>(module.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (link.present) {
+      map['link'] = Variable<String>(link.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (minutes.present) {
+      map['minutes'] = Variable<int>(minutes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProfessionalEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('revisionId: $revisionId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('deleted: $deleted, ')
+          ..write('module: $module, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('status: $status, ')
+          ..write('date: $date, ')
+          ..write('category: $category, ')
+          ..write('link: $link, ')
+          ..write('notes: $notes, ')
+          ..write('minutes: $minutes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AwakenDatabase extends GeneratedDatabase {
   _$AwakenDatabase(QueryExecutor e) : super(e);
   $AwakenDatabaseManager get managers => $AwakenDatabaseManager(this);
@@ -17102,6 +17902,8 @@ abstract class _$AwakenDatabase extends GeneratedDatabase {
       $AcademicStudySessionsTable(this);
   late final $AcademicResourcesTable academicResources =
       $AcademicResourcesTable(this);
+  late final $ProfessionalEntriesTable professionalEntries =
+      $ProfessionalEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -17135,6 +17937,7 @@ abstract class _$AwakenDatabase extends GeneratedDatabase {
     academicGrades,
     academicStudySessions,
     academicResources,
+    professionalEntries,
   ];
 }
 
@@ -26404,6 +27207,410 @@ typedef $$AcademicResourcesTableProcessedTableManager =
       AcademicResource,
       PrefetchHooks Function()
     >;
+typedef $$ProfessionalEntriesTableCreateCompanionBuilder =
+    ProfessionalEntriesCompanion Function({
+      required String id,
+      required String revisionId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<bool> deleted,
+      required String module,
+      required String kind,
+      required String title,
+      required String status,
+      required String date,
+      required String category,
+      required String link,
+      required String notes,
+      required int minutes,
+      Value<int> rowid,
+    });
+typedef $$ProfessionalEntriesTableUpdateCompanionBuilder =
+    ProfessionalEntriesCompanion Function({
+      Value<String> id,
+      Value<String> revisionId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<bool> deleted,
+      Value<String> module,
+      Value<String> kind,
+      Value<String> title,
+      Value<String> status,
+      Value<String> date,
+      Value<String> category,
+      Value<String> link,
+      Value<String> notes,
+      Value<int> minutes,
+      Value<int> rowid,
+    });
+
+class $$ProfessionalEntriesTableFilterComposer
+    extends Composer<_$AwakenDatabase, $ProfessionalEntriesTable> {
+  $$ProfessionalEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get module => $composableBuilder(
+    column: $table.module,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minutes => $composableBuilder(
+    column: $table.minutes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProfessionalEntriesTableOrderingComposer
+    extends Composer<_$AwakenDatabase, $ProfessionalEntriesTable> {
+  $$ProfessionalEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get module => $composableBuilder(
+    column: $table.module,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minutes => $composableBuilder(
+    column: $table.minutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProfessionalEntriesTableAnnotationComposer
+    extends Composer<_$AwakenDatabase, $ProfessionalEntriesTable> {
+  $$ProfessionalEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get revisionId => $composableBuilder(
+    column: $table.revisionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get module =>
+      $composableBuilder(column: $table.module, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get link =>
+      $composableBuilder(column: $table.link, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<int> get minutes =>
+      $composableBuilder(column: $table.minutes, builder: (column) => column);
+}
+
+class $$ProfessionalEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AwakenDatabase,
+          $ProfessionalEntriesTable,
+          ProfessionalEntry,
+          $$ProfessionalEntriesTableFilterComposer,
+          $$ProfessionalEntriesTableOrderingComposer,
+          $$ProfessionalEntriesTableAnnotationComposer,
+          $$ProfessionalEntriesTableCreateCompanionBuilder,
+          $$ProfessionalEntriesTableUpdateCompanionBuilder,
+          (
+            ProfessionalEntry,
+            BaseReferences<
+              _$AwakenDatabase,
+              $ProfessionalEntriesTable,
+              ProfessionalEntry
+            >,
+          ),
+          ProfessionalEntry,
+          PrefetchHooks Function()
+        > {
+  $$ProfessionalEntriesTableTableManager(
+    _$AwakenDatabase db,
+    $ProfessionalEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProfessionalEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProfessionalEntriesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ProfessionalEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> revisionId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> module = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String> link = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<int> minutes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProfessionalEntriesCompanion(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                module: module,
+                kind: kind,
+                title: title,
+                status: status,
+                date: date,
+                category: category,
+                link: link,
+                notes: notes,
+                minutes: minutes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String revisionId,
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                Value<bool> deleted = const Value.absent(),
+                required String module,
+                required String kind,
+                required String title,
+                required String status,
+                required String date,
+                required String category,
+                required String link,
+                required String notes,
+                required int minutes,
+                Value<int> rowid = const Value.absent(),
+              }) => ProfessionalEntriesCompanion.insert(
+                id: id,
+                revisionId: revisionId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                deleted: deleted,
+                module: module,
+                kind: kind,
+                title: title,
+                status: status,
+                date: date,
+                category: category,
+                link: link,
+                notes: notes,
+                minutes: minutes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProfessionalEntriesTable, ProfessionalEntry>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AwakenDatabase,
+                    $ProfessionalEntriesTable,
+                    ProfessionalEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProfessionalEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AwakenDatabase,
+      $ProfessionalEntriesTable,
+      ProfessionalEntry,
+      $$ProfessionalEntriesTableFilterComposer,
+      $$ProfessionalEntriesTableOrderingComposer,
+      $$ProfessionalEntriesTableAnnotationComposer,
+      $$ProfessionalEntriesTableCreateCompanionBuilder,
+      $$ProfessionalEntriesTableUpdateCompanionBuilder,
+      (
+        ProfessionalEntry,
+        BaseReferences<
+          _$AwakenDatabase,
+          $ProfessionalEntriesTable,
+          ProfessionalEntry
+        >,
+      ),
+      ProfessionalEntry,
+      PrefetchHooks Function()
+    >;
 
 class $AwakenDatabaseManager {
   final _$AwakenDatabase _db;
@@ -26471,4 +27678,6 @@ class $AwakenDatabaseManager {
       $$AcademicStudySessionsTableTableManager(_db, _db.academicStudySessions);
   $$AcademicResourcesTableTableManager get academicResources =>
       $$AcademicResourcesTableTableManager(_db, _db.academicResources);
+  $$ProfessionalEntriesTableTableManager get professionalEntries =>
+      $$ProfessionalEntriesTableTableManager(_db, _db.professionalEntries);
 }
