@@ -1,0 +1,14 @@
+# Sync and security specification — proposed Stage 3 design
+
+Both peers own independent complete local datasets. Discovery via LAN or manual address reveals only minimal device metadata. Pair using an audited mutually authenticated protocol with out-of-band QR/fingerprint verification; persist trusted peer public keys and protect private keys in platform secure storage. No unauthenticated HTTP file server. Use reviewed TLS or equivalent authenticated encrypted transport, never custom cryptography. Exact libraries and key lifecycle require Stage 3 compatibility/security review.
+
+## Incremental protocol
+Negotiate protocol/schema versions before exchange; reject incompatible peers without writes. Each transaction appends immutable change events with device ID and monotonic per-device sequence; use per-record version vectors for causal comparison. Exchange acknowledged sequence cursors and missing events. Validate size, schema, IDs, permissions and attachment hashes before transactionally applying; acknowledge only committed events. Replay is idempotent by event ID. Interrupted transfers resume from acknowledged cursors. Concurrent edits remain as explicit conflicts until resolved, including delete-vs-edit; resolution creates a causally newer revision. Tombstones are retained until safe acknowledgement by all trusted replicas; revoking peers forces explicit re-pair/full reconciliation. Never rely on wall clocks alone. Test duplicate/reordered events, edits, deletion, interruption, device revocation and schema mismatch.
+
+## Threat model
+Assets: financial, health, contacts, documents, journals, credentials and backups. Threats: untrusted LAN peers, stolen devices, malicious imports, corrupted backups, accidental public commits and cloud exposure. Controls: authenticated pairing, encrypted transport, input limits/validation, minimal permissions, secret redaction, no hidden telemetry, secure storage, verified backups and independent recovery. OS protection is not application-level encryption. Evaluate SQLCipher or equivalent before sensitive records are introduced. Vault uses separately protected keys and explicit unlock; no plaintext sensitive notification content. Rooted or compromised endpoints and unlocked-session access remain residual risks. No security guarantee from this document alone.
+
+## Backups and optional cloud
+Independent versioned encrypted backups with authenticated manifest, integrity checks, schema metadata and restore preview; test recovery on a fresh device. Cloud transport later exchanges encrypted immutable change bundles, not plaintext DB snapshots. Key recovery must be explicit; document lost-key consequences. Provider authentication and terms require verification before implementation.
+
+Stage 3 acceptance requires real Android/Windows bidirectional sync, tamper rejection, conflicts, interrupted recovery, migrations and backup restore. None of these features are claimed implemented in Stage 1.
