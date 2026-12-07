@@ -54,6 +54,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFF818CF8),
       group: SpaceGroup.productivity,
       stage: 4,
+      available: true,
     ),
     SpaceDefinition(
       id: 'calendar',
@@ -63,6 +64,7 @@ abstract final class ModuleRegistry {
       color: Color(0xFF60A5FA),
       group: SpaceGroup.productivity,
       stage: 4,
+      available: true,
     ),
     SpaceDefinition(
       id: 'habits',
