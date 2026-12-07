@@ -89,7 +89,8 @@ class DashboardView extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: scheme.primaryContainer,
+                color: scheme.surfaceContainerLow,
+                border: Border.all(color: scheme.outlineVariant),
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Column(
@@ -99,7 +100,7 @@ class DashboardView extends ConsumerWidget {
                     MaterialLocalizations.of(
                       context,
                     ).formatFullDate(DateTime.now()),
-                    style: TextStyle(color: scheme.onPrimaryContainer),
+                    style: TextStyle(color: scheme.onSurface),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -107,20 +108,20 @@ class DashboardView extends ConsumerWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.headlineMedium?.copyWith(
-                      color: scheme.onPrimaryContainer,
+                      color: scheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     'Make room for what matters.',
-                    style: TextStyle(color: scheme.onPrimaryContainer),
+                    style: TextStyle(color: scheme.onSurface),
                   ),
                   if (preferences.showOverview) ...[
                     const SizedBox(height: 10),
                     Text(
                       '${preferences.enabledSpaces.length} enabled Spaces'
                       ' · ${favourites.length} favourites',
-                      style: TextStyle(color: scheme.onPrimaryContainer),
+                      style: TextStyle(color: scheme.onSurface),
                     ),
                   ],
                 ],

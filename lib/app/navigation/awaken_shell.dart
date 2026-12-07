@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/actions/quick_actions.dart';
 import '../../core/shell_preferences.dart';
 import '../../design_system/awaken_theme.dart';
+import '../../design_system/components/precision_widgets.dart';
 import 'global_search.dart';
 
 class AwakenShell extends ConsumerWidget {
@@ -101,28 +102,33 @@ class AwakenShell extends ConsumerWidget {
                 child: wide
                     ? Row(
                         children: [
-                          NavigationRail(
-                            extended: expanded,
-                            selectedIndex: selectedIndex,
-                            onDestinationSelected: (index) =>
-                                navigate(context, index),
-                            destinations: const [
-                              NavigationRailDestination(
-                                icon: Icon(Icons.home_outlined),
-                                selectedIcon: Icon(Icons.home_rounded),
-                                label: Text('Home'),
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: PrecisionSurface(
+                              child: NavigationRail(
+                                extended: expanded,
+                                selectedIndex: selectedIndex,
+                                onDestinationSelected: (index) =>
+                                    navigate(context, index),
+                                destinations: const [
+                                  NavigationRailDestination(
+                                    icon: Icon(Icons.home_outlined),
+                                    selectedIcon: Icon(Icons.home_rounded),
+                                    label: Text('Home'),
+                                  ),
+                                  NavigationRailDestination(
+                                    icon: Icon(Icons.grid_view_outlined),
+                                    selectedIcon: Icon(Icons.grid_view_rounded),
+                                    label: Text('Spaces'),
+                                  ),
+                                  NavigationRailDestination(
+                                    icon: Icon(Icons.settings_outlined),
+                                    selectedIcon: Icon(Icons.settings_rounded),
+                                    label: Text('Settings'),
+                                  ),
+                                ],
                               ),
-                              NavigationRailDestination(
-                                icon: Icon(Icons.grid_view_outlined),
-                                selectedIcon: Icon(Icons.grid_view_rounded),
-                                label: Text('Spaces'),
-                              ),
-                              NavigationRailDestination(
-                                icon: Icon(Icons.settings_outlined),
-                                selectedIcon: Icon(Icons.settings_rounded),
-                                label: Text('Settings'),
-                              ),
-                            ],
+                            ),
                           ),
                           const VerticalDivider(width: 1),
                           Expanded(child: child),
@@ -132,27 +138,35 @@ class AwakenShell extends ConsumerWidget {
               ),
               bottomNavigationBar: wide
                   ? null
-                  : NavigationBar(
-                      selectedIndex: selectedIndex,
-                      onDestinationSelected: (index) =>
-                          navigate(context, index),
-                      destinations: const [
-                        NavigationDestination(
-                          icon: Icon(Icons.home_outlined),
-                          selectedIcon: Icon(Icons.home_rounded),
-                          label: 'Home',
+                  : SafeArea(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(24),
+                          child: NavigationBar(
+                            selectedIndex: selectedIndex,
+                            onDestinationSelected: (index) =>
+                                navigate(context, index),
+                            destinations: const [
+                              NavigationDestination(
+                                icon: Icon(Icons.home_outlined),
+                                selectedIcon: Icon(Icons.home_rounded),
+                                label: 'Home',
+                              ),
+                              NavigationDestination(
+                                icon: Icon(Icons.grid_view_outlined),
+                                selectedIcon: Icon(Icons.grid_view_rounded),
+                                label: 'Spaces',
+                              ),
+                              NavigationDestination(
+                                icon: Icon(Icons.settings_outlined),
+                                selectedIcon: Icon(Icons.settings_rounded),
+                                label: 'Settings',
+                              ),
+                            ],
+                          ),
                         ),
-                        NavigationDestination(
-                          icon: Icon(Icons.grid_view_outlined),
-                          selectedIcon: Icon(Icons.grid_view_rounded),
-                          label: 'Spaces',
-                        ),
-                        NavigationDestination(
-                          icon: Icon(Icons.settings_outlined),
-                          selectedIcon: Icon(Icons.settings_rounded),
-                          label: 'Settings',
-                        ),
-                      ],
+                      ),
                     ),
             );
           },

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/database/awaken_database.dart';
 import '../../core/professional/professional_rules.dart';
 import 'professional_repository.dart';
+import '../../design_system/components/awaken_metrics.dart';
 
 class ProfessionalScreen extends ConsumerStatefulWidget {
   const ProfessionalScreen({super.key, required this.module});
@@ -80,33 +81,72 @@ class _ProfessionalScreenState extends ConsumerState<ProfessionalScreen> {
         .toList();
     final complete = rows.where((e) => e.status == 'Completed').length;
     final minutes = rows.fold<int>(0, (sum, e) => sum + e.minutes);
+    final theme = Theme.of(context);
     return ListView(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       children: [
-        SwitchListTile(
-          title: const Text('Current year only'),
-          value: currentYear,
-          onChanged: (v) => setState(() => currentYear = v),
+        SegmentedButton<bool>(
+          segments: const [
+            ButtonSegment(value: false, label: Text('Lifetime')),
+            ButtonSegment(value: true, label: Text('This year')),
+          ],
+          selected: {currentYear},
+          onSelectionChanged: (v) => setState(() => currentYear = v.first),
         ),
+        const SizedBox(height: 12),
+        AwakenMetricGrid(
+          children: [
+            AwakenMetric(
+              label: 'Records',
+              value: '${rows.length}',
+              icon: Icons.folder_open,
+              color: theme.colorScheme.primary,
+            ),
+            AwakenMetric(
+              label: 'Completed',
+              value: '$complete',
+              icon: Icons.check_circle_outline,
+              color: Colors.teal,
+            ),
+            AwakenMetric(
+              label: 'Other statuses',
+              value: '${rows.length - complete}',
+              icon: Icons.pending_actions,
+              color: Colors.deepOrange,
+            ),
+            AwakenMetric(
+              label: 'Recorded minutes',
+              value: '$minutes',
+              icon: Icons.schedule,
+              color: Colors.indigo,
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Text('Progress by type', style: theme.textTheme.titleLarge),
         Card(
-          child: ListTile(
-            title: Text('$complete / ${rows.length} completed'),
-            subtitle: const Text('Recorded items'),
-          ),
-        ),
-        Card(
-          child: ListTile(
-            title: Text('$minutes minutes'),
-            subtitle: const Text('Manually recorded effort'),
-          ),
-        ),
-        for (final type in professionalKinds[widget.module]!)
-          ListTile(
-            title: Text(type),
-            trailing: Text(
-              '${rows.where((e) => e.kind == type && e.status == 'Completed').length} / ${rows.where((e) => e.kind == type).length}',
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                for (final type in professionalKinds[widget.module]!)
+                  Builder(
+                    builder: (context) {
+                      final group = rows.where((e) => e.kind == type).toList();
+                      final done = group
+                          .where((e) => e.status == 'Completed')
+                          .length;
+                      return AwakenProgress(
+                        label: type,
+                        value: group.isEmpty ? 0.0 : done / group.length,
+                        detail: '$done / ${group.length}',
+                      );
+                    },
+                  ),
+              ],
             ),
           ),
+        ),
       ],
     );
   }

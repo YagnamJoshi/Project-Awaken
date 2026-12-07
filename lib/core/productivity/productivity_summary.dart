@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../shell_preferences.dart';
+import '../../design_system/components/precision_widgets.dart';
 import '../scheduling/date_utils.dart';
 import 'productivity_repository.dart';
 
@@ -75,56 +76,56 @@ class ProductivitySummary extends ConsumerWidget {
       Color color,
       String route,
     ) {
-      return Card(
-        child: ListTile(
-          leading: Icon(icon, color: color),
-          title: Text(title),
-          subtitle: Text(subtitle),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => context.go(route),
-        ),
+      return ListTile(
+        leading: Icon(icon, color: color),
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.go(route),
       );
     }
 
-    return Column(
-      children: [
-        if (habitsEnabled)
-          tile(
-            'Habits',
-            habits?.hasError == true || logs?.hasError == true
-                ? 'Could not load'
-                : completedHabits == null
-                ? 'Loading...'
-                : '$completedHabits completed today',
-            Icons.repeat,
-            Colors.green,
-            '/spaces/habits',
-          ),
-        if (goalsEnabled)
-          tile(
-            'Goals',
-            goals?.hasError == true
-                ? 'Could not load'
-                : activeGoals == null
-                ? 'Loading...'
-                : '$activeGoals active goals',
-            Icons.flag,
-            Colors.orange,
-            '/spaces/goals',
-          ),
-        if (focusEnabled)
-          tile(
-            'Focus',
-            focus?.hasError == true
-                ? 'Could not load'
-                : focusSeconds == null
-                ? 'Loading...'
-                : '${focusSeconds ~/ 60} minutes today',
-            Icons.timer_outlined,
-            Colors.teal,
-            '/spaces/focus',
-          ),
-      ],
+    return PrecisionSurface(
+      child: Column(
+        children: [
+          if (habitsEnabled)
+            tile(
+              'Habits',
+              habits?.hasError == true || logs?.hasError == true
+                  ? 'Could not load'
+                  : completedHabits == null
+                  ? 'Loading...'
+                  : '$completedHabits completed today',
+              Icons.repeat,
+              Colors.green,
+              '/spaces/habits',
+            ),
+          if (goalsEnabled)
+            tile(
+              'Goals',
+              goals?.hasError == true
+                  ? 'Could not load'
+                  : activeGoals == null
+                  ? 'Loading...'
+                  : '$activeGoals active goals',
+              Icons.flag,
+              Colors.orange,
+              '/spaces/goals',
+            ),
+          if (focusEnabled)
+            tile(
+              'Focus',
+              focus?.hasError == true
+                  ? 'Could not load'
+                  : focusSeconds == null
+                  ? 'Loading...'
+                  : '${focusSeconds ~/ 60} minutes today',
+              Icons.timer_outlined,
+              Colors.teal,
+              '/spaces/focus',
+            ),
+        ],
+      ),
     );
   }
 }

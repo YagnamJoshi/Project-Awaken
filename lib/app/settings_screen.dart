@@ -390,7 +390,7 @@ class GeneralSettings extends ConsumerWidget {
           children: [
             ListTile(
               leading: Icon(Icons.info_outline),
-              title: Text('Version 0.7.0'),
+              title: Text('Version 0.7.2'),
               subtitle: Text('Open-source Life OS'),
             ),
             ListTile(

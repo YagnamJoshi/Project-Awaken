@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../design_system/components/precision_widgets.dart';
+import '../../design_system/awaken_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/database/awaken_database.dart';
@@ -367,7 +369,22 @@ class GoalCard extends ConsumerWidget {
 
     return Card(
       child: ExpansionTile(
-        title: Text(goal.title),
+        leading: SizedBox(
+          width: 48,
+          height: 48,
+          child: PrecisionRing(
+            value: ProductivityCalculations.progress(value, goal.target),
+            child: Text(
+              '${(ProductivityCalculations.progress(value, goal.target) * 100).round()}%',
+              style: PrecisionTokens.of(context)
+                  .digits(context)
+                  .copyWith(
+                    fontSize: Theme.of(context).textTheme.labelSmall?.fontSize,
+                  ),
+            ),
+          ),
+        ),
+        title: Text(goal.title, style: Theme.of(context).textTheme.titleMedium),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -376,9 +393,6 @@ class GoalCard extends ConsumerWidget {
               '${goal.category}',
             ),
             const SizedBox(height: 6),
-            LinearProgressIndicator(
-              value: ProductivityCalculations.progress(value, goal.target),
-            ),
             Text('$value / ${goal.target} ${goal.unit}'),
           ],
         ),

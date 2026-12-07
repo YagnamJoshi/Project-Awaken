@@ -178,7 +178,18 @@ class _TaskEditorState extends ConsumerState<TaskEditor> {
     return PopScope(
       canPop: !_saving,
       child: AlertDialog(
-        title: Text(widget.task == null ? 'New task' : 'Edit task'),
+        title: Row(
+          children: [
+            Icon(
+              Icons.edit_calendar_outlined,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(widget.task == null ? 'New task' : 'Edit task'),
+            ),
+          ],
+        ),
         content: SizedBox(
           width: 540,
           child: SingleChildScrollView(

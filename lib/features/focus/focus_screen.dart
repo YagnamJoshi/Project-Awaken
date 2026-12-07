@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../design_system/awaken_theme.dart';
+import '../../design_system/components/precision_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/database/awaken_database.dart';
@@ -27,6 +30,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
 
   String mode = 'pomodoro';
   bool busy = false;
+  bool showSetup = false;
+  bool dial = true;
+  bool completionSound = true;
 
   @override
   void initState() {
@@ -58,6 +64,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     if (busy || !mounted) return;
 
     setState(() => busy = true);
+    await HapticFeedback.lightImpact();
 
     try {
       await action();
@@ -85,7 +92,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
       if (session.status == 'running' &&
           session.mode != 'stopwatch' &&
           FocusRepository.elapsed(session) >= session.plannedSeconds) {
-        perform(() => ref.read(focusRepositoryProvider).finish(session));
+        perform(() async {
+          await ref.read(focusRepositoryProvider).finish(session);
+          if (completionSound) await SystemSound.play(SystemSoundType.alert);
+        });
         break;
       }
     }
@@ -159,7 +169,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     final elapsed = active == null ? 0 : FocusRepository.elapsed(active);
 
     final display = active == null
-        ? (int.tryParse(duration.text) ?? 0) * 60
+        ? (mode == 'stopwatch' ? 0 : (int.tryParse(duration.text) ?? 0) * 60)
         : active.mode == 'stopwatch'
         ? elapsed
         : (active.plannedSeconds - elapsed)
@@ -219,59 +229,118 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                                   ),
                               ],
                             ),
-                            const SizedBox(height: 16),
-                            TextField(
-                              controller: title,
-                              decoration: const InputDecoration(
-                                labelText: 'Session name',
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: () =>
+                                  setState(() => showSetup = !showSetup),
+                              icon: const Icon(Icons.tune),
+                              label: Text(
+                                showSetup
+                                    ? 'Hide session settings'
+                                    : 'Session settings',
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            TextField(
-                              controller: category,
-                              decoration: const InputDecoration(
-                                labelText: 'Category',
-                              ),
-                            ),
-                            if (mode != 'stopwatch') ...[
-                              const SizedBox(height: 10),
-                              TextField(
-                                controller: duration,
-                                keyboardType: TextInputType.number,
-                                onChanged: (_) => setState(() {}),
-                                decoration: const InputDecoration(
-                                  labelText: 'Duration in minutes',
-                                ),
-                              ),
-                            ],
-                          ] else
-                            Text(active.title),
-                          const SizedBox(height: 24),
-                          SizedBox(
-                            width: 210,
-                            height: 210,
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                CircularProgressIndicator(
-                                  strokeWidth: 12,
-                                  value: active == null
-                                      ? 0
-                                      : active.mode == 'stopwatch'
-                                      ? 1
-                                      : ProductivityCalculations.progress(
-                                          elapsed,
-                                          active.plannedSeconds,
+                            AnimatedSize(
+                              duration: MediaQuery.disableAnimationsOf(context)
+                                  ? Duration.zero
+                                  : PrecisionTokens.of(context).motion,
+                              curve: Curves.easeOutCubic,
+                              child: showSetup
+                                  ? Column(
+                                      children: [
+                                        TextField(
+                                          controller: title,
+                                          decoration: const InputDecoration(
+                                            labelText: 'Session name',
+                                          ),
                                         ),
+                                        const SizedBox(height: 10),
+                                        TextField(
+                                          controller: category,
+                                          decoration: const InputDecoration(
+                                            labelText: 'Category',
+                                          ),
+                                        ),
+                                        if (mode != 'stopwatch') ...[
+                                          const SizedBox(height: 10),
+                                          TextField(
+                                            controller: duration,
+                                            keyboardType: TextInputType.number,
+                                            onChanged: (_) => setState(() {}),
+                                            decoration: const InputDecoration(
+                                              labelText: 'Duration in minutes',
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
+                          const SizedBox(height: 12),
+                          PrecisionSurface(
+                            child: Column(
+                              children: [
+                                Text(
+                                  active?.title ?? title.text,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
                                 ),
-                                Center(
-                                  child: Text(
-                                    formatSeconds(display),
-                                    style: const TextStyle(
-                                      fontSize: 42,
-                                      fontWeight: FontWeight.bold,
+                                Text(
+                                  active?.status ?? 'Ready',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                const SizedBox(height: 16),
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 300,
+                                  ),
+                                  child: AspectRatio(
+                                    aspectRatio: 1,
+                                    child: PrecisionRing(
+                                      dial: dial,
+                                      value: active == null
+                                          ? 1
+                                          : active.mode == 'stopwatch'
+                                          ? 1
+                                          : 1 -
+                                                ProductivityCalculations.progress(
+                                                  elapsed,
+                                                  active.plannedSeconds,
+                                                ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(42),
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            formatSeconds(display),
+                                            style: PrecisionTokens.of(
+                                              context,
+                                            ).digits(context),
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                   ),
+                                ),
+                                const SizedBox(height: 12),
+                                Wrap(
+                                  spacing: 8,
+                                  children: [
+                                    FilterChip(
+                                      label: const Text('Dial marks'),
+                                      selected: dial,
+                                      onSelected: (v) =>
+                                          setState(() => dial = v),
+                                    ),
+                                    FilterChip(
+                                      label: const Text('Completion sound'),
+                                      selected: completionSound,
+                                      onSelected: (v) =>
+                                          setState(() => completionSound = v),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),

@@ -212,15 +212,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     List<PersonalCalendar> calendars,
   ) {
     final scheme = Theme.of(context).colorScheme;
-
-    final first = ScheduleDates.monthStart(_month);
-
-    final gridStart = ScheduleDates.weekStart(first);
-
-    final gridEnd = ScheduleDates.addDays(gridStart, 42);
-
-    final occurrences = CalendarOccurrences.inRange(events, gridStart, gridEnd);
-
+    final first = ScheduleDates.weekStart(ScheduleDates.monthStart(_month));
+    final occurrences = CalendarOccurrences.inRange(
+      events,
+      first,
+      ScheduleDates.addDays(first, 42),
+    );
+    final colors = {for (final c in calendars) c.id: Color(c.color)};
     return Column(
       children: [
         _dateHeader(
@@ -228,100 +226,108 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           () => _shiftMonth(-1),
           () => _shiftMonth(1),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Row(
-            children: [
-              for (final label in [
-                'Mon',
-                'Tue',
-                'Wed',
-                'Thu',
-                'Fri',
-                'Sat',
-                'Sun',
-              ])
-                Expanded(child: Text(label, textAlign: TextAlign.center)),
-            ],
-          ),
-        ),
         Expanded(
           flex: 3,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return GridView.builder(
-                  itemCount: 42,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 7,
-                    mainAxisExtent: (constraints.maxHeight / 6 - 4)
-                        .clamp(40.0, 76.0)
-                        .toDouble(),
-                    mainAxisSpacing: 4,
-                    crossAxisSpacing: 4,
-                  ),
-                  itemBuilder: (context, index) {
-                    final day = ScheduleDates.addDays(gridStart, index);
-
-                    final next = ScheduleDates.addDays(day, 1);
-
-                    final count =
-                        occurrences
-                            .where(
-                              (item) =>
-                                  item.start.isBefore(next) &&
-                                  item.end.isAfter(day),
-                            )
-                            .length +
-                        _tasksForDay(day, tasks).length;
-
-                    final selected = ScheduleDates.sameDay(day, _selected);
-
-                    return Material(
+          child: ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: [
+              Row(
+                children: [
+                  for (final label in ['M', 'T', 'W', 'T', 'F', 'S', 'S'])
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          label,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: 42,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 7,
+                  mainAxisExtent: 46,
+                  mainAxisSpacing: 3,
+                  crossAxisSpacing: 3,
+                ),
+                itemBuilder: (context, index) {
+                  final day = ScheduleDates.addDays(first, index);
+                  final next = ScheduleDates.addDays(day, 1);
+                  final items = occurrences
+                      .where(
+                        (e) => e.start.isBefore(next) && e.end.isAfter(day),
+                      )
+                      .toList();
+                  final count = items.length + _tasksForDay(day, tasks).length;
+                  final selected = ScheduleDates.sameDay(day, _selected);
+                  final today = ScheduleDates.sameDay(day, DateTime.now());
+                  final dots = [
+                    for (final e in items.take(3))
+                      colors[e.event.calendarId] ?? scheme.primary,
+                    if (items.length < 3 && count > items.length)
+                      scheme.tertiary,
+                  ];
+                  return Semantics(
+                    selected: selected,
+                    label: '${ScheduleDates.encode(day)}, $count items',
+                    child: Material(
                       color: selected
                           ? scheme.primaryContainer
-                          : scheme.surfaceContainer,
-                      borderRadius: BorderRadius.circular(10),
+                          : scheme.surfaceContainerLow,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        side: BorderSide(
+                          color: today ? scheme.primary : Colors.transparent,
+                        ),
+                      ),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(10),
                         onTap: () => _select(day),
-                        child: Tooltip(
-                          message:
-                              '${ScheduleDates.encode(day)} '
-                              'Â· $count items',
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                '${day.day}',
-                                style: TextStyle(
-                                  fontWeight: selected
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
-                                  color: day.month == _month.month
-                                      ? scheme.onSurface
-                                      : scheme.onSurfaceVariant,
-                                ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              '${day.day}',
+                              style: TextStyle(
+                                fontWeight: selected || today
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                                color: day.month == _month.month
+                                    ? scheme.onSurface
+                                    : scheme.onSurfaceVariant.withValues(
+                                        alpha: .65,
+                                      ),
                               ),
-                              if (count > 0)
-                                Text(
-                                  '$count',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: scheme.primary,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                            ],
-                          ),
+                            ),
+                            if (dots.isNotEmpty)
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  for (final color in dots)
+                                    Container(
+                                      width: 5,
+                                      height: 5,
+                                      margin: const EdgeInsets.all(1),
+                                      decoration: BoxDecoration(
+                                        color: color,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                          ],
                         ),
                       ),
-                    );
-                  },
-                );
-              },
-            ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
         const Divider(height: 1),

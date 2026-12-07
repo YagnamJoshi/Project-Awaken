@@ -24,3 +24,17 @@
 - Added professional records and schema 5.
 - Added journal projections and validation tests.
 - See docs/STAGE_07.md for limitations.
+
+## 0.7.1 - UI overhaul R1
+
+- Refined application theme and dialog styling.
+- Added reusable visual analytics components.
+- Redesigned Planner statistics and Calendar month grid.
+- Improved academic and professional overview screens.
+- Database schema unchanged.
+
+## 0.7.2 - Precision utility UI
+
+- Reworked shared palette, focus dial and habit journal.
+- Added compact week strip, year history and floating navigation surfaces.
+- Preserved schema 5 and existing persistence.
