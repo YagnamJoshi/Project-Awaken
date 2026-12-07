@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 import '../scheduling/schedule_projection.dart';
+import '../productivity/productivity_projection.dart';
 import '../database/awaken_database.dart';
 import 'change_event.dart';
 
@@ -168,6 +169,7 @@ class ChangeJournal {
       }
 
       await ScheduleProjection.apply(database, latest);
+      await ProductivityProjection.apply(database, latest);
     }
 
     return true;

@@ -84,3 +84,53 @@ Outstanding:
 - Migration fixture testing
 - Advanced dashboard customization
 
+
+## Habits, Goals and Focus — Stage 5
+
+Database schema version: 3.
+
+New specialized tables:
+- HabitDefinitions
+- HabitLogs
+- GoalDefinitions
+- GoalMilestones
+- GoalProgressEntries
+- FocusSessions
+- FocusTargets
+
+All productivity records use the existing revision journal and
+transactional projections.
+
+Habits:
+- Boolean, numeric, duration and quantity tracking.
+- Daily and selected-weekday schedules.
+- Historical logging.
+- Completion, skipped, missed and excused states.
+- Routine grouping.
+- Streak calculations and recent heatmaps.
+- Archiving without deleting history.
+
+Goals:
+- Daily, weekly, monthly, quarterly, annual and lifetime periods.
+- Custom date ranges.
+- Numerical progress and milestone records.
+- Progress history and reviews.
+- Explicit annual renewal.
+- Historical goal retention.
+
+Focus:
+- Pomodoro, short break, long break and stopwatch.
+- Persisted timer state.
+- Pause, resume, completion and cancellation.
+- Timestamp-based session recovery.
+- Distraction records.
+- Daily, weekly and lifetime statistics.
+
+Outstanding:
+- Weekly quota-based habits.
+- Advanced habit analytics and editing.
+- Automatic annual goal renewal.
+- Cross-module progress aggregation and link editors.
+- Background notifications.
+- Migration fixture tests and physical-device verification.
+

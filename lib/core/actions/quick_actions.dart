@@ -36,6 +36,27 @@ final registeredQuickActionsProvider = Provider<List<QuickAction>>((ref) {
       icon: Icons.task_alt_rounded,
       route: '/quick/task',
     ),
+    const QuickAction(
+      id: 'new_habit',
+      moduleId: 'habits',
+      label: 'New habit',
+      icon: Icons.repeat_rounded,
+      route: '/quick/habit',
+    ),
+    const QuickAction(
+      id: 'new_goal',
+      moduleId: 'goals',
+      label: 'New goal',
+      icon: Icons.flag_rounded,
+      route: '/quick/goal',
+    ),
+    const QuickAction(
+      id: 'open_focus',
+      moduleId: 'focus',
+      label: 'Start a focus session',
+      icon: Icons.timer_rounded,
+      route: '/spaces/focus',
+    ),
     if (calendars.isNotEmpty)
       const QuickAction(
         id: 'new_event',
