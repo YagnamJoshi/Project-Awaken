@@ -10,3 +10,31 @@ Material 3 seeded colors, reusable spacing/radii/type hierarchy, light/dark/syst
 
 ## Delivery
 Stage 1: runnable foundation. Stage 2: complete shell. Stage 3: database, sync, backup. All subsequent modules follow master roadmap. Gate every stage with tests and real-device checks. GitHub Actions builds both platforms; commit pubspec.lock for reproducibility. Use synthetic fixtures only.
+
+## Application Shell — Stage 2
+
+The application shell provides:
+
+- Responsive Windows and Android navigation.
+- First-launch local onboarding.
+- Persistent profile and appearance preferences.
+- Dashboard, Daily and Spaces homepage modes.
+- Central module registry.
+- Module visibility and favourite management.
+- Searchable Spaces and category filtering.
+- Global destination search.
+- Keyboard navigation.
+- Extensible Quick Add action registry.
+- Reduced-motion route transitions.
+
+Preferences are stored locally using SharedPreferencesAsync.
+
+Feature modules remain independent of the application shell.
+Disabling a module must never delete its records.
+
+Unavailable modules are explicitly identified as planned.
+Quick Add actions are exposed only when implemented.
+
+SQLite persistence, record synchronization and encrypted
+backup functionality are scheduled for Stage 3.
+
