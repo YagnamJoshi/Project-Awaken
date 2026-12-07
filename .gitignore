@@ -59,3 +59,26 @@ key.properties
 /private_data/
 /backups/
 /imports/
+
+# AWAKEN private application data
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.db-wal
+*.db-shm
+*.awakenbackup
+
+# Private exports and credentials
+/private_data/
+/personal_exports/
+/backups/
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+

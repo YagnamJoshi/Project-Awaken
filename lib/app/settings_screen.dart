@@ -5,6 +5,7 @@ import '../core/modules/module_registry.dart';
 import '../core/preferences.dart';
 import '../core/shell_preferences.dart';
 import '../design_system/awaken_theme.dart';
+import 'data_center/data_center_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -360,6 +361,27 @@ class GeneralSettings extends ConsumerWidget {
               subtitle: const Text('Show Space and favourite counts'),
               value: preferences.showOverview,
               onChanged: controller.setShowOverview,
+            ),
+          ],
+        ),
+
+        SettingsSection(
+          title: 'Data and privacy',
+          children: [
+            ListTile(
+              leading: const Icon(Icons.storage_rounded),
+              title: const Text('Data Centre'),
+              subtitle: const Text(
+                'Local database, backups and device information',
+              ),
+              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DataCenterScreen(),
+                  ),
+                );
+              },
             ),
           ],
         ),
